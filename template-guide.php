@@ -27,6 +27,13 @@ while (have_posts()) {
     continue;
   }
 
+  // Built with Gutenberg blocks (inc/GuideBlocks.php): the content is the whole article, as the editor shows it.
+  if (guide_is_block_layout($post)) {
+    echo '<main id="content" class="mh-guide" role="main"><article>' . guide_blocks_html($post) . '</article>' . guide_article_schema($post) . '</main>';
+    continue;
+  }
+
+  // The older format: sections cut from the content at each H2, hero and closing parts from the post meta.
   $sections   = guide_sections($post);
   $rendered   = implode(' ', array_map(fn($s) => $s['lead'] . $s['body'], $sections));
   $title      = wptexturize($post->post_title);

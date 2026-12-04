@@ -126,7 +126,7 @@
 
 .mh-guide-sec { padding: var(--g-pad) 0; }
 .mh-guide-sec--white { background: #fff; }
-.mh-guide-sec--yellow { background: var(--g-yellow); }
+:is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) { background: var(--g-yellow); }
 
 .mh-guide-sec__grid {
   display: grid;
@@ -229,7 +229,7 @@
   text-align: center;
 }
 
-.mh-guide .mh-guide-sec--yellow ol > li::before { color: var(--g-yellow); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) ol > li::before { color: var(--g-yellow); }
 
 /* The summary: a tick list, a little bigger */
 .mh-guide .mh-guide-sec.sec-summary ul { max-width: none; }
@@ -274,7 +274,7 @@
 .mh-guide .mh-guide-sec td:first-child { font-weight: 700; }
 .mh-guide .mh-guide-sec td:last-child,
 .mh-guide .mh-guide-sec th:last-child { padding-right: 0; }
-.mh-guide .mh-guide-sec--yellow td { border-top-color: rgba(0, 0, 0, 0.35); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) td { border-top-color: rgba(0, 0, 0, 0.35); }
 .mh-guide .mh-guide-sec table caption { caption-side: bottom; padding-top: 14px; text-align: left; font-size: 14px; line-height: 1.55; opacity: 0.85; }
 
 /* ---------- FAQ ---------- */
@@ -313,12 +313,12 @@
 /* ---------- Buttons: the theme's .mh-painike, with the colour rules of the landing pages ---------- */
 
 .mh-guide :is(.mh-guide-hero, .mh-guide-sec) .mh-painike { padding: 18px var(--mh-btn-pad-x); }
-.mh-guide-sec--yellow .mh-painike--yellow,
-.mh-guide-sec--yellow a.mh-painike[href*="tilaamuutto.fi"] { background: #000; color: #fff !important; }
-.mh-guide-sec--yellow .mh-painike--outline { background: transparent; color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
+:is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-painike--yellow,
+:is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) a.mh-painike[href*="tilaamuutto.fi"] { background: #000; color: #fff !important; }
+:is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-painike--outline { background: transparent; color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
 .mh-guide .mh-painike--outline { background: transparent; color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
 .mh-guide .mh-painike--outline:hover { background: #000; color: #fff !important; opacity: 1; }
-.mh-guide-sec--yellow .mh-painike--outline:hover { background: #000; color: var(--g-yellow) !important; }
+:is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-painike--outline:hover { background: #000; color: var(--g-yellow) !important; }
 
 /* ---------- Closing call to action ---------- */
 
@@ -375,7 +375,7 @@
    Three columns on wide screens (topic, Muuttohaukat's fact with its link, Kyllä / Ei / En tiedä), one column on phones with
    labels in the row. Native radios behind big tap targets; on a yellow section the card is outlined, not a white box. */
 .mh-guide .mh-vs { margin: 0; padding: 32px 36px; border: 2px solid var(--g-ink); border-radius: 4px; background: #fff; }
-.mh-guide .mh-guide-sec--yellow .mh-vs { background: #fff; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-vs { background: #fff; }
 .mh-guide .mh-guide-sec .mh-vs .mh-vs__title { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
 .mh-guide .mh-guide-sec .mh-vs .mh-vs__intro { margin: 0 0 22px; max-width: 62ch; font-size: 16px; line-height: 1.6; }
 .mh-guide .mh-vs__head,
@@ -422,7 +422,7 @@
 
 .mh-guide .mh-tool + .mh-tool { margin-top: 32px; }
 /* On a yellow section the tool is outlined, not a white box */
-.mh-guide .mh-guide-sec--yellow .mh-tool { background: #fff; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-tool { background: #fff; }
 .mh-guide .mh-tool__title { margin: 0 0 8px !important; font-size: 24px !important; line-height: 1.25 !important; }
 .mh-guide .mh-tool__intro { margin: 0 0 28px !important; max-width: 60ch; font-size: 16px !important; line-height: 1.6 !important; }
 .mh-guide .mh-tool__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin-bottom: 28px; }
@@ -575,7 +575,7 @@
 /* Icon circle: yellow with a black icon on white sections, black with a yellow icon on yellow sections */
 .mh-guide .mh-ic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--g-yellow); color: var(--g-ink); }
 .mh-guide .mh-ic svg { width: 26px; height: 26px; }
-.mh-guide .mh-guide-sec--yellow .mh-ic { background: var(--g-ink); color: var(--g-yellow); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-ic { background: var(--g-ink); color: var(--g-yellow); }
 
 /* Icon summary panel (max 7 items) beside the text */
 .mh-guide .mh-guide-sec ul.mh-panel { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; max-width: none; }
@@ -595,9 +595,9 @@
 /* Card grid with real content */
 .mh-guide .mh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .mh-guide .mh-guide-sec .mh-card { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 24px; border: 2px solid var(--g-ink); border-radius: 4px; background: #fff; }
-.mh-guide .mh-guide-sec--yellow .mh-card { background: #fff; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-card { background: #fff; }
 .mh-guide .mh-card__chip { align-self: flex-start; padding: 5px 12px; background: var(--g-yellow); color: var(--g-ink); font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.mh-guide .mh-guide-sec--yellow .mh-card__chip { background: var(--g-ink); color: var(--g-yellow); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-card__chip { background: var(--g-ink); color: var(--g-yellow); }
 .mh-guide .mh-guide-sec .mh-card h3 { margin: 4px 0 0; font-size: 22px; line-height: 1.4; overflow-wrap: anywhere; hyphens: auto; }
 .mh-guide .mh-guide-sec .mh-card p { margin: 0; max-width: none; font-size: 16px; line-height: 1.6; }
 /* A card with a photo on top (4:3, the photo fills the width, a black line under it). The frame reserves the space, so nothing jumps. */
@@ -613,14 +613,14 @@
 .mh-guide .mh-guide-sec ol.mh-steps > li::after { content: ""; position: absolute; left: 25px; top: 58px; bottom: 6px; width: 2px; background: rgba(0, 0, 0, 0.4); }
 .mh-guide .mh-guide-sec ol.mh-steps > li:last-child::after { display: none; }
 .mh-guide .mh-steps__chip { display: inline-block; padding: 4px 12px; background: var(--g-yellow); color: var(--g-ink); font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.mh-guide .mh-guide-sec--yellow .mh-steps__chip { background: var(--g-ink); color: var(--g-yellow); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-steps__chip { background: var(--g-ink); color: var(--g-yellow); }
 .mh-guide .mh-guide-sec .mh-steps h3 { margin: 10px 0 4px; font-size: 22px; line-height: 1.4; }
 .mh-guide .mh-guide-sec .mh-steps p { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.6; }
 
 /* Comparison example: two cards with rows and a total */
 .mh-guide .mh-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .mh-guide .mh-example__card { border: 2px solid var(--g-ink); border-radius: 4px; background: #fff; }
-.mh-guide .mh-guide-sec--yellow .mh-example__card { background: #fff; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-example__card { background: #fff; }
 .mh-guide .mh-guide-sec .mh-example__card h3 { margin: 0; padding: 18px 24px; border-bottom: 2px solid var(--g-ink); font-size: 22px; line-height: 1.4; }
 .mh-guide .mh-example__card dl { margin: 0; padding: 4px 24px 6px; }
 .mh-guide .mh-example__card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(0, 0, 0, 0.25); font-size: 16px; line-height: 1.45; }
@@ -631,13 +631,13 @@
 
 /* Copyable template: the message to send to the movers; the parts to fill in are highlighted */
 .mh-guide .mh-template { margin: 0; border: 2px solid var(--g-ink); border-radius: 4px; background: #fff; }
-.mh-guide .mh-guide-sec--yellow .mh-template { background: #fff; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-template { background: #fff; }
 .mh-guide .mh-template__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 16px 24px; border-bottom: 2px solid var(--g-ink); }
 .mh-guide .mh-guide-sec .mh-template__head h3 { margin: 0; font-size: 20px; line-height: 1.3; }
 .mh-guide .mh-template__head .mh-painike { padding: 14px 26px; }
 .mh-guide .mh-template__body { margin: 0; padding: 24px; font-size: 16px; line-height: 1.75; white-space: pre-line; }
 .mh-guide .mh-fill { padding: 1px 5px; border-radius: 2px; background: var(--g-yellow); color: var(--g-ink); font-weight: 700; }
-.mh-guide .mh-guide-sec--yellow .mh-fill { background: var(--g-ink); color: var(--g-yellow); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-fill { background: var(--g-ink); color: var(--g-yellow); }
 .mh-guide .mh-guide-sec p.mh-template__status { margin: 0; padding: 0 24px 18px; max-width: none; font-size: 15px; font-weight: 700; }
 .mh-guide .mh-template__status:empty { display: none; }
 
@@ -897,8 +897,8 @@
 /* Pills above card titles and timeline steps are not used any more (the heading carries the information); old markup keeps working, but plain */
 .mh-guide .mh-card__chip,
 .mh-guide .mh-steps__chip { padding: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
-.mh-guide .mh-guide-sec--yellow .mh-card__chip,
-.mh-guide .mh-guide-sec--yellow .mh-steps__chip { background: none; color: inherit; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-card__chip,
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) .mh-steps__chip { background: none; color: inherit; }
 
 /* Touch targets of at least 44 px */
 .mh-guide .mh-est__pick { align-items: center; min-height: 44px; }
@@ -919,4 +919,113 @@
   .mh-guide .mh-guide-sec .mh-card--media > :not(.mh-card__media) { grid-column: 2; }
   .mh-guide .mh-guide-sec .mh-card--media h3 { margin: 0; }
   .mh-guide .mh-guide-sec .mh-card--media p { font-size: 15px; line-height: 1.5; }
+}
+
+/* ---------- Block layout (inc/GuideBlocks.php): the same article built from Gutenberg blocks ----------
+   The rules above style the template's markup; these cover what the blocks draw differently. They apply on the site and,
+   through inc/EditorCanvas.php, in the block editor. */
+.mh-guide .mh-guide-hero, .mh-guide .mh-guide-sec { margin-block: 0; }
+.mh-guide .mh-guide-sec.is-style-mh-bg-white { background: #fff; }
+
+/* hero */
+.mh-guide .mh-guide-hero__text > * { margin-block: 0; }
+.mh-guide .mh-guide-hero__text > .mh-guide-facts { margin-top: 4px; }
+.mh-guide p.mh-guide-crumbs { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 600; }
+.mh-guide .mh-guide-actions.mh-painike-wrap { margin: 8px 0 0; }
+.mh-guide .mh-guide-cta__text > .mh-guide-actions.mh-painike-wrap { margin-top: 8px; }
+.mh-guide figure.mh-guide-hero__media, .mh-guide figure.mh-guide-cta__media { margin: 0; }
+
+/* sections */
+.mh-guide .mh-guide-sec__head > *, .mh-guide .mh-guide-cta__text > h2, .mh-guide .mh-guide-cta__text > p { margin-block: 0; }
+
+/* panel: a List block, each item "mh-ico mh-ico-<name>" with <strong>title</strong> <span class="mh-panel__desc">text</span> */
+.mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico { position: relative; margin: 0; padding: 0 0 0 70px; min-height: 52px; font-size: 16px; line-height: 1.5; }
+.mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico::before { content: ""; display: block; position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--g-yellow); }
+.mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico::after { content: ""; position: absolute; left: 13px; top: 13px; width: 26px; height: 26px; background: var(--g-ink); -webkit-mask: var(--mh-ico, none) center / contain no-repeat; mask: var(--mh-ico, none) center / contain no-repeat; }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) ul.mh-panel > li.mh-ico::before { background: var(--g-ink); }
+.mh-guide :is(.mh-guide-sec--yellow, .is-style-mh-bg-yellow) ul.mh-panel > li.mh-ico::after { background: var(--g-yellow); }
+.mh-guide .mh-guide-sec li.mh-ico strong:first-child { display: block; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.mh-guide .mh-guide-sec li.mh-ico .mh-panel__desc { display: block; margin-top: 3px; font-size: 16px; line-height: 1.5; }
+.mh-guide .mh-ico-clock { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-tools { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2.2'/%3E%3Ccircle cx='8' cy='17' r='2.2'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-calendar { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-check { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-euro { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 6.5a6.5 6.5 0 1 0 0 11'/%3E%3Cpath d='M5 10.5h8M5 13.5h8'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-shield { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-doc { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z'/%3E%3Cpath d='M14 3v4h4M9.5 12h5M9.5 16h5'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-alert { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3z'/%3E%3Cpath d='M12 10v4M12 17v.5'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-truck { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h11v10H3zM14 9h4l3 3v4h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-box { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-4 8 4v9l-8 4-8-4z'/%3E%3Cpath d='M4 8l8 4 8-4M12 12v9'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-pin { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z'/%3E%3Ccircle cx='12' cy='11' r='2.2'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-search { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-scale { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M6 20h12M5 7h14'/%3E%3Cpath d='M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-percent { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18'/%3E%3Ccircle cx='7.5' cy='7.5' r='2'/%3E%3Ccircle cx='16.5' cy='16.5' r='2'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-people { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5'/%3E%3Cpath d='M16 5.5a3 3 0 0 1 0 5.5M17.5 14c2 .5 3 2.2 3 5'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-list { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h12M8 12h12M8 18h12'/%3E%3Ccircle cx='4' cy='6' r='1'/%3E%3Ccircle cx='4' cy='12' r='1'/%3E%3Ccircle cx='4' cy='18' r='1'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-sofa { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3'/%3E%3Cpath d='M3 13a2 2 0 0 1 4 0v1.5h10V13a2 2 0 0 1 4 0v5H3z'/%3E%3Cpath d='M5 18v2M19 18v2'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-tv { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='12' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-picture { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='1.5'/%3E%3Cpath d='M4 16l5-5 4 4 3-3 4 4'/%3E%3Ccircle cx='9' cy='9' r='1.3'/%3E%3C/svg%3E"); }
+.mh-guide .mh-ico-hand { --mh-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 11V6a2 2 0 0 0-4 0'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-4 0v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-4 0v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15'/%3E%3C/svg%3E"); }
+
+/* steps: Group .mh-steps > Group .mh-step (heading + text) */
+.mh-guide .mh-guide-sec .mh-steps { counter-reset: step; margin-block: 0; }
+.mh-guide .mh-guide-sec .mh-step { counter-increment: step; position: relative; margin: 0; padding: 0 0 32px 76px; min-height: 84px; font-size: 16px; line-height: 1.6; }
+.mh-guide .mh-guide-sec .mh-step:last-of-type { padding-bottom: 0; }
+.mh-guide .mh-guide-sec .mh-step::before { content: counter(step); position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--g-ink); color: var(--g-yellow); font-size: 22px; line-height: 52px; font-weight: 800; text-align: center; }
+.mh-guide .mh-guide-sec .mh-step::after { content: ""; position: absolute; left: 25px; top: 58px; bottom: 6px; width: 2px; background: rgba(0, 0, 0, 0.4); }
+.mh-guide .mh-guide-sec .mh-step:last-of-type::after { display: none; }
+.mh-guide .mh-guide-sec .mh-step h3 { margin: 10px 0 4px; font-size: 22px; line-height: 1.4; }
+.mh-guide .mh-guide-sec .mh-step p { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.6; }
+
+/* FAQ: Group .mh-faq > Details blocks (the answer is the paragraphs after the summary). The longer selectors win over the
+   article FAQ style of content.css (round yellow button), so the guide keeps its plain plus and minus. */
+.mh-guide .wp-block-group.mh-faq > .wp-block-details { margin: 0; padding: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.3); }
+.mh-guide .wp-block-group.mh-faq > .wp-block-details > summary { display: block; position: relative; padding: 22px 56px 22px 0; }
+.mh-guide .wp-block-group.mh-faq > .wp-block-details > summary::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--g-ink), var(--g-ink)) center / 100% 3px no-repeat,
+    linear-gradient(var(--g-ink), var(--g-ink)) center / 3px 100% no-repeat;
+}
+.mh-guide .wp-block-group.mh-faq > .wp-block-details[open] > summary::after { content: ""; background: linear-gradient(var(--g-ink), var(--g-ink)) center / 100% 3px no-repeat; }
+.mh-guide .wp-block-group.mh-faq > .wp-block-details > p { max-width: min(68ch, calc(100% - 56px)); margin: 0 0 1em; }
+.mh-guide .wp-block-group.mh-faq > .wp-block-details > p:last-of-type { margin-bottom: 26px; }
+@media (max-width: 640px) {
+  .mh-guide .wp-block-group.mh-faq > .wp-block-details > summary { padding-right: 44px; }
+  .mh-guide .wp-block-group.mh-faq > .wp-block-details > p { max-width: 100%; }
+}
+
+/* cards with photos: Image blocks */
+.mh-guide .mh-guide-sec .mh-cards > .mh-card { margin-block: 0; }
+.mh-guide figure.mh-card__media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* read also: Group .mh-guide-cards > Group .mh-guide-card */
+.mh-guide .mh-guide-sec div.mh-guide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin: 0; }
+.mh-guide .mh-guide-sec div.mh-guide-card { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
+.mh-guide .mh-guide-card > * { margin-block: 0; }
+.mh-guide figure.mh-guide-card__media { margin: 0; }
+.mh-guide figure.mh-guide-card__media > a { display: block; }
+
+@media (max-width: 1023px) {
+  .mh-guide .mh-guide-sec div.mh-guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .mh-guide .mh-guide-sec div.mh-guide-cards { grid-template-columns: minmax(0, 1fr); }
+  .mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico { padding-left: 60px; min-height: 46px; }
+  .mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico::before { width: 46px; height: 46px; }
+  .mh-guide .mh-guide-sec ul.mh-panel > li.mh-ico::after { left: 11.5px; top: 11.5px; width: 23px; height: 23px; }
+  .mh-guide .mh-guide-sec li.mh-ico strong:first-child { font-size: 17px; }
+  .mh-guide .mh-guide-sec .mh-step { padding-left: 64px; }
+  .mh-guide .mh-guide-sec .mh-step::before { width: 44px; height: 44px; font-size: 19px; line-height: 44px; }
+  .mh-guide .mh-guide-sec .mh-step::after { left: 21px; top: 50px; }
+  .mh-guide .mh-guide-sec .mh-step h3 { font-size: 20px; }
 }

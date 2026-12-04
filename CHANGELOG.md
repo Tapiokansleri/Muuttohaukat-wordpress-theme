@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.82] - 2026-12-04
+
+### Added
+
+- The block editor draws articles like the site (`inc/EditorCanvas.php`, asked by Tapio 4.12.2026): the front-end stylesheets and wrapper classes in the editor canvas, for posts and for pages with the guide template. The calculators work in the editor too.
+- Guide articles as ordinary Gutenberg blocks (`inc/GuideBlocks.php`): hero, sections with a yellow or white background (block styles), cards, icon list, steps, questions and tables, plus three blocks for the parts made by code (facts, box calculator, move-notice date calculator). `wp mh-guide-blocks <id> --apply` converts a guide of the old format and keeps the old content in the post meta `_mh_guide_content_before_blocks`.
+- The Table, Details and Post title blocks are allowed. The buttons block has an outline colour ("Reunus").
+
+### Changed
+
+- `template-guide.php` draws a block-built guide from its content; a guide in the old format is drawn as before.
+- The guide estimator changes that were patched straight onto the server on 24.11. and 27.11. are now in the repository.
+
+### Fixed
+
+- Guide articles printed two Article structured data blocks; now one.
+
 ## [1.2.81] - 2026-11-27
 
 ### Changed

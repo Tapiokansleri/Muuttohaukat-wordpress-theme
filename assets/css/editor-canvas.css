@@ -1,0 +1,17 @@
+/* The block editor canvas drawn like the site (inc/EditorCanvas.php): only what the canvas adds around the article.
+   assets/js/editor-canvas.js puts mh-canvas--guide or mh-canvas--article on the canvas. */
+
+/* guide articles: full-width sections, no editor margins */
+.editor-styles-wrapper.mh-canvas--guide { margin: 0; padding: 0; max-width: none; }
+.editor-styles-wrapper.mh-canvas--guide .is-root-container { max-width: none; margin: 0; padding: 0; }
+.editor-styles-wrapper.mh-canvas--guide .is-root-container > .wp-block { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+/* with a hero block the title is in the hero (Post title block), so the editor's own title field is hidden */
+.editor-styles-wrapper:has(.mh-guide-hero__grid) .editor-visual-editor__post-title-wrapper { display: none; }
+
+/* text articles: the title and the reading column as on the site */
+.editor-styles-wrapper.mh-canvas--article { margin: 0; padding: 0 1rem 4rem; max-width: none; background: #fff; }
+.editor-styles-wrapper.mh-article--text .editor-visual-editor__post-title-wrapper { max-width: 48rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto clamp(2rem, 4vw, 3rem); }
+.editor-styles-wrapper.mh-canvas--article .editor-post-title { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; font-weight: 700; }
+.editor-styles-wrapper.mh-article--text .is-root-container { max-width: 48rem; margin-inline: auto; }
+.editor-styles-wrapper.mh-article--text .is-root-container > .wp-block { max-width: 100% !important; }
+.editor-styles-wrapper.mh-article--blocks .editor-visual-editor__post-title-wrapper { max-width: var(--content-max-width, 1350px); margin: 3rem auto 2rem; }

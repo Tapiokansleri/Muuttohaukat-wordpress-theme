@@ -22,8 +22,9 @@
 (function () {
   'use strict';
 
-  var root = document.querySelector('.mh-est[data-est]');
-  if (!root) { return; }
+  function initEstimator(root) {
+  if (!root || root.getAttribute('data-est-ready')) { return; }
+  root.setAttribute('data-est-ready', '1');
   var D;
   try { D = JSON.parse(root.getAttribute('data-est')); } catch (e) { return; }
   var C = { cities: [], popular: [] };
@@ -312,4 +313,13 @@
   });
 
   render();
+  }
+
+  initEstimator(document.querySelector('.mh-est[data-est]'));
+  // The block editor draws the block after the script has run: set the calculator up when it appears.
+  if (window.mhEditorPreview) {
+    new MutationObserver(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.mh-est[data-est]:not([data-est-ready])'), initEstimator);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
 }());

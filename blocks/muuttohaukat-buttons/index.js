@@ -11,7 +11,8 @@
 
 	var COLOR_OPTIONS = [
 		{ label: __( 'Musta', 'muuttohaukat' ),     value: 'black' },
-		{ label: __( 'Keltainen', 'muuttohaukat' ), value: 'yellow' }
+		{ label: __( 'Keltainen', 'muuttohaukat' ), value: 'yellow' },
+		{ label: __( 'Reunus', 'muuttohaukat' ),    value: 'outline' }
 	];
 
 	var TARGET_OPTIONS = [
@@ -20,7 +21,7 @@
 	];
 
 	function buttonClass( color ) {
-		return 'mh-painike mh-painike--' + ( color === 'black' ? 'black' : 'yellow' );
+		return 'mh-painike mh-painike--' + ( color === 'black' || color === 'outline' ? color : 'yellow' );
 	}
 
 	registerBlockType( 'muuttohaukat/buttons', {

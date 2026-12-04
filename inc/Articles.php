@@ -200,7 +200,8 @@ add_action('wp_head', function () {
     return;
   }
   $post = get_queried_object();
-  if (!$post instanceof \WP_Post) {
+  // The guide template prints its own, fuller Article markup (inc/Guide.php, guide_article_schema()).
+  if (!$post instanceof \WP_Post || get_page_template_slug($post) === GUIDE_TEMPLATE) {
     return;
   }
 

@@ -32,6 +32,9 @@ add_action('allowed_block_types_all', function () {
     'core/html',
     'core/spacer',
     'core/quote',
+    'core/table',
+    'core/details',
+    'core/post-title',
   ];
 
   $acfBlocks = [];
@@ -51,6 +54,9 @@ add_action('allowed_block_types_all', function () {
     'muuttohaukat/landing-distances',
     'muuttohaukat/landing-why',
     'muuttohaukat/landing-final-cta',
+    'muuttohaukat/guide-facts',
+    'muuttohaukat/box-estimator',
+    'muuttohaukat/move-notice-calculator',
   ];
 
   return array_merge($core, $acfBlocks, $native);
