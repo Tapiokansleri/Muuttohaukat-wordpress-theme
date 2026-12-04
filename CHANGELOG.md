@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.83] - 2026-12-04
+
+### Fixed
+
+- The theme blocks' scripts had no version of their own (`?ver=<WordPress version>`), so browsers kept the old buttons script after 1.2.82 and the editor marked a button with the outline colour as invalid. They are now versioned by file change time.
+
 ## [1.2.82] - 2026-12-04
 
 ### Added
