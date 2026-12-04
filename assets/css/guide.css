@@ -9,8 +9,8 @@
   --g-ink: #000;
   --g-gap: 100px;
   --g-pad: 96px;
-  --g-wrap: 1240px;
-  --g-side: 32px;
+  --g-wrap: 1382px;   /* the site's shell: 1350 px of content plus 16 px each side */
+  --g-side: 16px;
   color: var(--g-ink);
   font-family: inherit;
   font-size: 18px;
@@ -312,7 +312,7 @@
 
 /* ---------- Buttons: the theme's .mh-painike, with the colour rules of the landing pages ---------- */
 
-.mh-guide :is(.mh-guide-hero, .mh-guide-sec) .mh-painike { padding: 18px 36px; }
+.mh-guide :is(.mh-guide-hero, .mh-guide-sec) .mh-painike { padding: 18px var(--mh-btn-pad-x); }
 .mh-guide-sec--yellow .mh-painike--yellow,
 .mh-guide-sec--yellow a.mh-painike[href*="tilaamuutto.fi"] { background: #000; color: #fff !important; }
 .mh-guide-sec--yellow .mh-painike--outline { background: transparent; color: #000 !important; box-shadow: inset 0 0 0 2px #000; }
@@ -607,14 +607,14 @@
 
 /* Steps timeline */
 .mh-guide .mh-guide-sec ol.mh-steps { counter-reset: step; margin: 0; padding: 0; list-style: none; max-width: none; }
-.mh-guide .mh-guide-sec ol.mh-steps > li { counter-increment: step; position: relative; margin: 0; padding: 0 0 32px 76px; font-size: 16px; line-height: 1.6; }
+.mh-guide .mh-guide-sec ol.mh-steps > li { counter-increment: step; position: relative; margin: 0; padding: 0 0 32px 76px; min-height: 84px; font-size: 16px; line-height: 1.6; }
 .mh-guide .mh-guide-sec ol.mh-steps > li:last-child { padding-bottom: 0; }
 .mh-guide .mh-guide-sec ol.mh-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--g-ink); color: var(--g-yellow); font-size: 22px; line-height: 52px; font-weight: 800; text-align: center; }
 .mh-guide .mh-guide-sec ol.mh-steps > li::after { content: ""; position: absolute; left: 25px; top: 58px; bottom: 6px; width: 2px; background: rgba(0, 0, 0, 0.4); }
 .mh-guide .mh-guide-sec ol.mh-steps > li:last-child::after { display: none; }
 .mh-guide .mh-steps__chip { display: inline-block; padding: 4px 12px; background: var(--g-yellow); color: var(--g-ink); font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .mh-guide .mh-guide-sec--yellow .mh-steps__chip { background: var(--g-ink); color: var(--g-yellow); }
-.mh-guide .mh-guide-sec .mh-steps h3 { margin: 8px 0 4px; font-size: 22px; line-height: 1.4; }
+.mh-guide .mh-guide-sec .mh-steps h3 { margin: 10px 0 4px; font-size: 22px; line-height: 1.4; }
 .mh-guide .mh-guide-sec .mh-steps p { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.6; }
 
 /* Comparison example: two cards with rows and a total */
@@ -660,7 +660,7 @@
 }
 
 @media (max-width: 640px) {
-  .mh-guide { --g-pad: 56px; --g-side: 20px; font-size: 17px; }
+  .mh-guide { --g-pad: 56px; --g-side: 10px; font-size: 17px; }
   .mh-guide .mh-guide-sec h2,
   .mh-guide .mh-guide-calc h2 { font-size: 28px; }
   .mh-guide .mh-guide-calc .mhi-lead { font-size: 17px; }
@@ -695,7 +695,7 @@
   .mh-guide .mh-guide-sec .mh-stack tr { padding: 16px 0 6px; border-top: 1px solid rgba(0, 0, 0, 0.25); }
   .mh-guide .mh-guide-sec .mh-stack tr:first-child { border-top: 2px solid var(--g-ink); }
   .mh-guide .mh-guide-sec .mh-stack td { padding: 0 0 10px; border: 0; font-size: 16px; }
-  .mh-guide .mh-guide-sec .mh-stack td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.7; }
+  .mh-guide .mh-guide-sec .mh-stack td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 14px; line-height: 1.4; font-weight: 600; opacity: 0.75; }
   .mh-guide .mh-guide-sec .mh-stack td:first-child { font-size: 17px; font-weight: 700; }
   .mh-guide .mh-guide-sec .mh-stack td:first-child::before { display: none; }
   .mh-guide .mh-vs { padding: 22px 18px; }
@@ -716,7 +716,7 @@
   .mh-guide .mh-table-out tr { padding: 18px 0 8px; border-top: 2px solid var(--g-ink); }
   .mh-guide .mh-table-out tr:first-child { border-top: 2px solid var(--g-ink); }
   .mh-guide .mh-guide-sec .mh-table-out td { padding: 0 0 12px; border: 0; }
-  .mh-guide .mh-guide-sec .mh-table-out td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.4; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+  .mh-guide .mh-guide-sec .mh-table-out td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 14px; line-height: 1.4; font-weight: 600; opacity: 0.75; }
   .mh-guide .mh-guide-sec .mh-table-out td:first-child { font-size: 20px; font-weight: 700; }
   .mh-guide .mh-guide-sec .mh-table-out td:first-child::before { display: none; }
   .mh-guide .mh-table-out .is-best { padding-left: 14px; padding-right: 14px; box-shadow: inset 6px 0 0 var(--g-ink); }
@@ -744,7 +744,7 @@
   .mh-guide .mh-guide-trust ul.mh-guide-trust__list > li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .mh-guide .mh-guide-trust ul.mh-guide-trust__list > li:nth-child(n + 3) { border-top: 1px solid rgba(0, 0, 0, 0.25); }
   .mh-guide .mh-guide-sec ol.mh-toc { columns: 1; }
-  .mh-guide .mh-cards { grid-template-columns: minmax(0, 1fr); }
+  .mh-guide .mh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mh-guide .mh-example { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -783,7 +783,13 @@
 .mh-guide .mh-est__size { display: flex; align-items: center; gap: 10px; }
 .mh-guide .mh-est__size input { width: 150px; min-height: 52px; padding: 0 14px; border: 2px solid var(--g-ink); border-radius: 4px; background: #fff; color: var(--g-ink); font: inherit; font-size: 20px; font-weight: 700; }
 .mh-guide .mh-est__size span { font-size: 20px; font-weight: 700; }
-.mh-guide .mh-est__range { width: 100%; height: 32px; margin: 0; accent-color: #000; cursor: pointer; }
+.mh-guide .mh-est__range { --est-fill: 23%; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.mh-guide .mh-est__range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--g-ink) var(--est-fill), rgba(0, 0, 0, 0.25) var(--est-fill)); }
+.mh-guide .mh-est__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 28px; height: 28px; margin-top: -12px; border-radius: 50%; background: var(--g-yellow); border: 3px solid var(--g-ink); }
+.mh-guide .mh-est__range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.25); }
+.mh-guide .mh-est__range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--g-ink); }
+.mh-guide .mh-est__range::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: var(--g-yellow); border: 3px solid var(--g-ink); }
+.mh-guide .mh-est__limits { display: flex; justify-content: space-between; margin-top: -8px; font-size: 15px; line-height: 1.3; opacity: 0.8; }
 .mh-guide .mh-est select { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid var(--g-ink); border-radius: 4px; background-color: #fff; color: var(--g-ink); font: inherit; font-size: 17px; font-weight: 700; }
 .mh-guide .mh-est input:focus-visible,
 .mh-guide .mh-est select:focus-visible { outline: 3px solid var(--g-ink); outline-offset: 3px; }
@@ -796,7 +802,7 @@
 .mh-guide .mh-est__opts input:checked + label { background: var(--g-ink); color: var(--g-yellow); }
 .mh-guide .mh-est__opts input:focus-visible + label { outline: 3px solid var(--g-ink); outline-offset: 3px; }
 
-.mh-guide .mh-est__result { border-radius: 0 2px 2px 0; display: flex; flex-direction: column; gap: 18px; padding: 36px; border-left: 2px solid var(--g-ink); background: var(--g-yellow); }
+.mh-guide .mh-est__result { display: flex; flex-direction: column; gap: 18px; padding: 36px; border-left: 2px solid var(--g-ink); background: #fff; }
 .mh-guide .mh-guide-sec .mh-est p.mh-est__placeholder { font-size: 17px; line-height: 1.55; font-weight: 400; }
 .mh-guide .mh-guide-sec .mh-est p.mh-est__big { display: flex; align-items: baseline; gap: 14px; line-height: 1; }
 .mh-guide .mh-est__big strong { font-size: 76px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
@@ -810,7 +816,7 @@
 .mh-guide .mh-est__sum .is-total dd { font-size: 24px; font-weight: 800; }
 .mh-guide .mh-guide-sec .mh-est p.mh-est__spare { font-size: 15px; line-height: 1.5; }
 .mh-guide .mh-est__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.mh-guide .mh-est__actions .mh-painike { padding: 16px 30px; }
+.mh-guide .mh-est__actions .mh-painike { padding: 16px var(--mh-btn-pad-x); }
 .mh-guide .mh-guide-sec .mh-est a.mh-est__link { font-size: 16px; font-weight: 700; }
 
 .mh-guide .mh-est__how { margin: 0; padding: 0 36px; border-top: 2px solid var(--g-ink); background: #fff; }
@@ -852,4 +858,65 @@
 .mh-guide .mh-est__field .mh-est__pick label { font-size: 16px; line-height: 1.4; font-weight: 400; }
 @media (max-width: 640px) {
   .mh-guide .mh-guide-sec ul.mh-est__suggest { max-height: 240px; }
+}
+
+/* ---------- Round 5 (24.11.2026): one button style with the front page, no eyebrow pills, compact phone cards, touch targets ---------- */
+
+/* One button style like the front page: sentence case and an arrow after the text (landing.css, body.mh-v2 .mh-landing .mh-painike) */
+.mh-guide .mh-painike {
+  --mh-btn-pad-x: 32px;
+  gap: 0.625rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 1rem;
+  padding-left: var(--mh-btn-pad-x);
+  padding-right: var(--mh-btn-pad-x);
+}
+
+.mh-guide .mh-painike:hover,
+.mh-guide .mh-painike:focus-visible {
+  padding-left: var(--mh-btn-pad-x);
+  padding-right: var(--mh-btn-pad-x);
+}
+
+.mh-guide .mh-painike::after {
+  position: static;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  opacity: 1;
+  transform: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+  transition: transform 0.2s ease;
+}
+
+.mh-guide .mh-painike:hover::after,
+.mh-guide .mh-painike:focus-visible::after { transform: translateX(3px); }
+
+/* Pills above card titles and timeline steps are not used any more (the heading carries the information); old markup keeps working, but plain */
+.mh-guide .mh-card__chip,
+.mh-guide .mh-steps__chip { padding: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.mh-guide .mh-guide-sec--yellow .mh-card__chip,
+.mh-guide .mh-guide-sec--yellow .mh-steps__chip { background: none; color: inherit; }
+
+/* Touch targets of at least 44 px */
+.mh-guide .mh-est__pick { align-items: center; min-height: 44px; }
+.mh-guide .mh-est__field .mh-est__pick label { display: flex; align-items: center; min-height: 44px; }
+.mh-guide .mh-guide-sec .mh-est a.mh-est__link { display: inline-flex; align-items: center; min-height: 44px; }
+.mh-guide .mh-guide-card { position: relative; }
+.mh-guide .mh-guide-sec .mh-guide-card__title a::after { content: ""; position: absolute; inset: 0; }
+@media (max-width: 1023px) {
+  .mh-guide .mh-guide-crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 640px) {
+  .mh-guide-hero__media img { aspect-ratio: 16 / 9; }
+  .mh-guide .mh-cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  /* Compact cards on phones: a small photo on the left, the text on the right (the page was 20 screens long with full-width photos) */
+  .mh-guide .mh-guide-sec .mh-card--media { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-items: start; padding: 14px; }
+  .mh-guide .mh-guide-sec .mh-card--media .mh-card__media { grid-column: 1; grid-row: 1 / span 3; width: 104px; margin: 0; aspect-ratio: 1 / 1; border: 2px solid var(--g-ink); }
+  .mh-guide .mh-guide-sec .mh-card--media > :not(.mh-card__media) { grid-column: 2; }
+  .mh-guide .mh-guide-sec .mh-card--media h3 { margin: 0; }
+  .mh-guide .mh-guide-sec .mh-card--media p { font-size: 15px; line-height: 1.5; }
 }

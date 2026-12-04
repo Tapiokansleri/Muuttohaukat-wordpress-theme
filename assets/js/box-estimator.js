@@ -2,8 +2,9 @@
  * Box estimator of the guide article template ([laatikkoarvio], inc/Guide.php).
  *
  * Numbers come from the price calculator's data (laatikkovuokra), passed in the data-est attribute, and the recommendation is the
- * same function as suositusLaatikot() in interactive.js: the first table row whose maxM2 is not below the size, else size x factor
- * rounded. Money is counted in cents.
+ * table the home calculator uses: the first table row whose maxM2 is not below the size, else size x factor rounded UP to the next five
+ * (like the Tilaamuutto.fi order form; the home calculator's suositusLaatikot() rounds to the nearest box and is NOT changed, Tapio
+ * 24.11.2026). Money is counted in cents.
  *
  * Delivery: a visitor cannot know the distance to an office, so the question is the municipality (a type-ahead like the home
  * calculator's city fields, data from assets/data/kunnat.json, plus the Swedish names) or "I pick them up myself". The tier is
@@ -51,7 +52,9 @@
     for (var i = 0; i < D.rows.length; i += 1) {
       if (m2 <= D.rows[i].maxM2) { return D.rows[i].boxes; }
     }
-    return Math.round(m2 * D.factor);
+    // above the table (over 80 m2): the factor times the size rounded UP to the next five, exactly the Tilaamuutto.fi order form's
+    // Math.ceil(m2 * 0.7 / 5) * 5 (81 m2 60, 90 m2 65, 120 m2 85). Only this estimator does it; the home calculator keeps its own rule
+    return Math.ceil(m2 * D.factor / 5) * 5;
   }
   function roundUp(n, step) { return Math.ceil(n / step - 1e-9) * step; }
   function eur(cents) {
@@ -126,6 +129,9 @@
 
   function render() {
     var v = sizeValue();
+    // the filled part of the slider track (the knob is yellow like the home calculator's)
+    var rv = parseInt(el.range.value, 10);
+    if (!isNaN(rv)) { el.range.style.setProperty('--est-fill', ((rv - D.min) / (D.max - D.min) * 100) + '%'); }
     var over = v !== null && v > D.max;
     var low = v === null || v < D.min;
     // a too small number is only called out when the field is left (typing "6" on the way to "62" is not an error)
@@ -144,10 +150,10 @@
     if (!r) { return; }
     current = r;
     var rule = r.m2 > D.rows[D.rows.length - 1].maxM2
-      ? 'Yli ' + D.rows[D.rows.length - 1].maxM2 + NBSP + 'm² asunnolle suositus on ' + String(D.factor).replace('.', ',') + ' laatikkoa neliötä kohden.'
-      : 'Tilaamuutto.fi:n suositus ' + r.m2 + NBSP + 'm² asunnolle.';
+      ? 'Suositus ' + r.m2 + NBSP + 'm² kodille: ' + String(D.factor).replace('.', ',') + ' laatikkoa neliötä kohden, ylöspäin viiteen pyöristettynä.'
+      : 'Suositus ' + r.m2 + NBSP + 'm² kodille.';
     var sub = r.more
-      ? 'Perussuositus ' + r.base + ' laatikkoa, ja siihen on lisätty ' + Math.round((D.more - 1) * 100) + NBSP + '% tavallista suuremman tavaramäärän vuoksi. Lisäys on Muuttohaukkojen oma arvio.'
+      ? 'Perussuositus ' + r.base + ' laatikkoa, ja siihen on lisätty ' + Math.round((D.more - 1) * 100) + NBSP + '% tavallista suuremman tavaramäärän vuoksi. Lisäys on nyrkkisääntö, ei mittaustulos.'
       : rule;
     var totalLabel = r.complete ? 'Yhteensä' : 'Yhteensä ilman toimitusta';
     var html = '<p class="mh-est__big"><strong>' + r.boxes + '</strong><span>' + plural(r.boxes, 'laatikko', 'laatikkoa') + '</span></p>'
@@ -157,9 +163,9 @@
       + '<div><dt>Toimitus ja nouto</dt><dd>' + travelLine(r) + '</dd></div>'
       + '<div class="is-total"><dt>' + totalLabel + '</dt><dd>' + eur(r.total) + '</dd></div>'
       + '</dl>'
-      + '<p class="mh-est__spare">Yksi varalaatikko maksaa ' + r.days + NBSP + 'päivältä ' + eur(r.spare) + '. Hinnat ovat laatikkosivun hintoja: Tilaamuutto.fi:n tilauksessa sitova hinta näkyy ennen tilausta. Pahvilaatikot jäävät sinulle, ja niiden hinta pyydetään tarjouksena.</p>'
+      + '<p class="mh-est__spare">Yksi varalaatikko maksaa ' + r.days + NBSP + 'päivältä ' + eur(r.spare) + '. Arvio Muuttolaatikot ja muuttotarvikkeet -sivun hinnoilla.</p>'
       + '<div class="mh-est__actions"><a class="mh-painike mh-painike--black" href="' + D.order + '" data-est-cta="order">Tilaa laatikot</a>'
-      + '<a class="mh-est__link" href="' + D.boxPage + '" data-est-cta="cardboard">Pahvilaatikot ja tarvikkeet</a></div>';
+      + '<a class="mh-est__link" href="' + D.boxPage + '" data-est-cta="cardboard">Pahvilaatikot ja muuttotarvikkeet</a></div>';
     // the result is replaced only when it changed: a blur that rebuilds a link under the mouse would swallow the click
     if (html !== lastHtml) { lastHtml = html; el.result.innerHTML = html; }
   }

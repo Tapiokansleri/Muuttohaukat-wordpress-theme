@@ -79,10 +79,11 @@ function guide_has_calculator(\WP_Post $post): bool {
 /**
  * The box estimator, shortcode [laatikkoarvio]: a card with four questions (size in m², more things than usual, rental days,
  * delivery) and a result that shows how many boxes, what the rental costs and a link to order. The numbers are NOT its own: the
- * recommendation table, the 0.7 boxes per m² above the table, the day price, the default 14 days and the delivery prices come from
- * the price calculator's data (interactive_calculator_data(), key laatikkovuokra), so the article and the calculator always agree
- * and a price change in the theme reaches both. The rule is printed openly under the card. Only the "more things than usual"
- * step is the site's own estimate (GUIDE_ESTIMATE_MORE: +20 %, rounded up to five boxes) and is labelled as such. The script
+ * recommendation table, the 0.7 boxes per m² above the table (rounded up to the next five like the order form), the day price, the default 14 days and the delivery prices come from
+ * the price calculator's data (interactive_calculator_data(), key laatikkovuokra): the same table up to 80 m², the same day price and delivery
+ * prices, so a price change in the theme reaches both. The home calculator itself is never changed from here (Tapio 24.11.2026). The rule is printed openly under the card. Only the "more things than usual"
+ * step is a rule of thumb (GUIDE_ESTIMATE_MORE: +20 %, rounded up to five boxes), labelled "nyrkkisääntö, ei mittaustulos" and NOT
+ * presented as the company's own figure (the client has not confirmed it). The script
  * (assets/js/box-estimator.js) is loaded only on pages that use the shortcode; it pushes box_estimator_* events to the dataLayer.
  */
 const GUIDE_ESTIMATE_MORE  = 1.2;
@@ -138,7 +139,12 @@ function guide_estimator_money(int $cents): string {
   return ($cents % 100 === 0 ? (string) ($cents / 100) : number_format($cents / 100, 2, ',', '')) . "\u{00A0}€";
 }
 
-/** The recommendation for a size, the same function as suositusLaatikot() in interactive.js. */
+/**
+ * The recommendation for a size: the table row for the size, and above the table (over 80 m²) the factor times the size rounded UP to
+ * the next five, exactly the Tilaamuutto.fi order form's Math.ceil(m2 * 0.7 / 5) * 5 (81 m² 60, 90 m² 65, 120 m² 85). This is the
+ * ARTICLE estimator's rule only: suositusLaatikot() in interactive.js (the home move price calculator) keeps Math.round(m2 * 0.7) above
+ * 80 m² and must not be changed (Tapio 24.11.2026), so the two differ over 80 m² and no text may say they agree there.
+ */
 function guide_estimator_boxes(array $d, int $m2): int {
   foreach ($d['rows'] as $row) {
     if ($m2 <= $row['maxM2']) {
@@ -146,7 +152,7 @@ function guide_estimator_boxes(array $d, int $m2): int {
     }
   }
 
-  return (int) round($m2 * $d['factor']);
+  return (int) (ceil($m2 * $d['factor'] / 5) * 5);
 }
 
 /** [name, latitude, longitude, Finnish name] of every municipality and, as extra entries, the Swedish names ("Helsingfors"); the home calculator's data file. */
@@ -182,12 +188,11 @@ function guide_estimator_rule_html(array $d): string {
     $prev  = $row['maxM2'] + 1;
   }
   $last  = end($d['rows']);
-  $rows .= '<li><strong>Yli ' . $last['maxM2'] . "\u{00A0}m²:</strong> " . str_replace('.', ',', (string) $d['factor']) . ' laatikkoa neliötä kohden, pyöristettynä</li>';
-  $step  = '';
-  $over  = guide_estimator_boxes($d, $last['maxM2'] + 1);
-  if ($over < $last['boxes']) {
-    $step = 'Raja on porrasmainen: ' . ($last['maxM2'] + 1) . "\u{00A0}m² kodille suositus on " . $over . ' laatikkoa, kun ' . $last['maxM2'] . "\u{00A0}m² kodille se on " . $last['boxes'] . '.';
+  $over  = [];
+  foreach ([$last['maxM2'] + 1, 90, 120] as $m2) {
+    $over[] = $m2 . "\u{00A0}m²: " . guide_estimator_boxes($d, $m2);
   }
+  $rows .= '<li><strong>Yli ' . $last['maxM2'] . "\u{00A0}m²:</strong> " . str_replace('.', ',', (string) $d['factor']) . ' laatikkoa neliötä kohden, pyöristettynä ylöspäin seuraavaan viiteen (' . implode(', ', $over) . ')</li>';
   $start   = guide_estimator_boxes($d, $d['start']);
   $rent    = $start * $d['days'] * $d['rentCents'];
   $trip    = $d['delivery']['nearCents'] ?? null;
@@ -202,11 +207,10 @@ function guide_estimator_rule_html(array $d): string {
     . guide_estimator_money($d['delivery']['midCents']) . ' ja yli ' . $d['delivery']['farKm'] . "\u{00A0}km:n matkalta tuntiveloitus, jota ei lasketa mukaan. Tulos on arvio kunnan keskustasta, ei osoitteesta. Noudettaessa toimitusta ei ole.</p>";
 
   return '<details class="mh-est__how"><summary>Näin luku lasketaan</summary>'
-    . '<p>Perusluku on Muuttohaukkojen verkkotilauspalvelun, Tilaamuutto.fi:n, tilauslomakkeen suositus asunnon koon mukaan. Sama suositus on Muuttohaukkojen hintalaskurissa.</p>'
+    . '<p>Perusluku on Muuttohaukkojen verkkotilaus Tilaamuutto.fi:n tilauslomakkeen suositus asunnon koon mukaan. Yli 80 m² kodeille tilauslomake pyöristää luvun ylöspäin seuraavaan viiteen, ja tämä laskuri tekee samoin.</p>'
     . '<ul>' . $rows . '</ul>'
-    . ($step !== '' ? '<p>' . $step . '</p>' : '')
     . '<p>Vuokra on laatikkomäärä × vuokrapäivät × päivähinta. Valinta "tavallista enemmän tavaraa" lisää perusmäärään '
-    . (int) round(($d['more'] - 1) * 100) . "\u{00A0}% ja pyöristää ylöspäin " . (int) $d['round'] . ' laatikon tarkkuuteen. Tämä lisäys on Muuttohaukkojen oma arvio, ei mittaustulos.</p>'
+    . (int) round(($d['more'] - 1) * 100) . "\u{00A0}% ja pyöristää ylöspäin " . (int) $d['round'] . ' laatikon tarkkuuteen. Tämä lisäys on nyrkkisääntö, ei mittaustulos.</p>'
     . $delivery
     . $example
     . '</details>';
@@ -233,19 +237,20 @@ add_shortcode('laatikkoarvio', function () {
     . '<div class="mh-est__field"><label for="mh-est-m2">Asunnon koko</label>'
     . '<div class="mh-est__size"><input id="mh-est-m2" type="number" inputmode="numeric" min="' . (int) $d['min'] . '" max="' . (int) $d['max'] . '" step="1" value="' . (int) $d['start'] . '" data-est-control="size"><span aria-hidden="true">m²</span></div>'
     . '<input class="mh-est__range" id="mh-est-range" type="range" min="' . (int) $d['min'] . '" max="' . (int) $d['max'] . '" step="1" value="' . (int) $d['start'] . '" aria-label="Asunnon koko liukusäätimellä" data-est-control="size">'
+    . '<div class="mh-est__limits" aria-hidden="true"><span>' . (int) $d['min'] . "\u{00A0}m²" . '</span><span>' . (int) $d['max'] . "\u{00A0}m²" . '</span></div>'
     . '<p class="mh-est__hint" id="mh-est-hint" hidden></p></div>'
     . '<fieldset class="mh-est__field mh-est__choice"><legend>Onko kodissa tavallista enemmän tavaraa?</legend>'
     . '<p class="mh-est__note">Esimerkiksi täysi kirjahylly, paljon astioita, harrastusvälineitä tai varasto tai autotalli täynnä tavaraa.</p>'
     . '<div class="mh-est__opts"><input type="radio" name="mh-est-more" id="mh-est-more-0" value="0" checked data-est-control="more"><label for="mh-est-more-0">Ei</label>'
     . '<input type="radio" name="mh-est-more" id="mh-est-more-1" value="1" data-est-control="more"><label for="mh-est-more-1">Kyllä</label></div></fieldset>'
     . '<div class="mh-est__field"><label for="mh-est-days">Vuokra-aika</label><select id="mh-est-days" data-est-control="days">' . $day_options . '</select></div>'
-    . '<div class="mh-est__field mh-est__city"><label for="mh-est-city">Mihin kuntaan laatikot toimitetaan?</label>'
+    . '<div class="mh-est__field mh-est__city"><label for="mh-est-city">Mihin kuntaan laatikot tuodaan (nykyinen koti)?</label>'
     . '<div class="mh-est__combo"><input id="mh-est-city" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mh-est-city-list" autocomplete="off" placeholder="Kirjoita kunta" data-est-control="city">'
     . '<ul id="mh-est-city-list" class="mh-est__suggest" role="listbox" aria-label="Kuntaehdotukset" hidden></ul></div>'
     . '<p class="mh-est__hint" id="mh-est-city-hint" hidden></p>'
     . '<div class="mh-est__pick"><input type="checkbox" id="mh-est-pickup" data-est-control="pickup"><label for="mh-est-pickup">Noudan laatikot itse toimipisteestä (' . esc_html($office_names) . ')</label></div></div>'
     . '</form>'
-    . '<div class="mh-est__result" role="status" aria-live="polite"><p class="mh-est__placeholder">Valitse asunnon koko, niin näet suosituksen. Ilman JavaScriptiä suositukset näkyvät taulukossa yllä.</p></div>'
+    . '<div class="mh-est__result" role="status" aria-live="polite"><p class="mh-est__placeholder">Valitse asunnon koko, niin näet suosituksen. Ilman JavaScriptiä suositukset näkyvät alla olevassa taulukossa.</p></div>'
     . '</div>'
     . guide_estimator_rule_html($d)
     . '<script type="application/json" id="mh-est-cities">' . wp_json_encode(['cities' => guide_estimator_cities(), 'popular' => guide_estimator_popular()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>'
@@ -422,6 +427,10 @@ function guide_icon(string $name): string {
     'percent'  => '<path d="M18 6L6 18"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
     'people'   => '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.5M17.5 14c2 .5 3 2.2 3 5"/>',
     'list'     => '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    'sofa'     => '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1.5h10V13a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/>',
+    'tv'       => '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    'picture'  => '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.3"/>',
+    'hand'     => '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
   ];
 
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ($paths[$name] ?? $paths['check']) . '</svg>';
