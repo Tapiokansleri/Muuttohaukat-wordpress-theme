@@ -29,7 +29,10 @@ while (have_posts()) {
 
   // Built with Gutenberg blocks (inc/GuideBlocks.php): the content is the whole article, as the editor shows it.
   if (guide_is_block_layout($post)) {
-    echo '<main id="content" class="mh-guide" role="main"><article>' . guide_blocks_html($post) . '</article>' . guide_article_schema($post) . '</main>';
+    $author_html = is_vinkit_post($post) ? article_author_html($post) : '';
+    echo '<main id="content" class="mh-guide" role="main"><article>' . guide_blocks_html($post) . '</article>'
+      . (trim($author_html) !== '' ? '<section class="mh-guide-sec mh-guide-sec--white mh-guide-author" aria-label="Kirjoittaja"><div class="mh-guide-wrap">' . $author_html . '</div></section>' : '')
+      . guide_article_schema($post) . '</main>';
     continue;
   }
 
@@ -116,6 +119,13 @@ while (have_posts()) {
         </section>
         <?php
         $prev = $color;
+      }
+
+      // Muuttovinkit tips close with the author box of Mauka (synced pattern "Kirjoittaja: Mauka"). Always on white: the picture of Mauka has a white background.
+      $author_html = is_vinkit_post($post) ? article_author_html($post) : '';
+      if (trim($author_html) !== '') {
+        echo '<section class="mh-guide-sec mh-guide-sec--white mh-guide-author' . ($prev === 'white' ? ' mh-guide-author--joined' : '') . '" aria-label="Kirjoittaja"><div class="mh-guide-wrap">' . $author_html . '</div></section>';
+        $prev = 'white';
       }
 
       $cta_color = $prev === 'yellow' ? 'white' : 'yellow';

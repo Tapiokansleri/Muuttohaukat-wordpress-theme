@@ -26,6 +26,7 @@ if (!defined('ABSPATH')) {
 
 const ARTICLE_BLOCKS_TEMPLATE = 'template-article-blocks.php';
 const ARTICLE_AUTHOR_PATTERN  = 'kirjoittaja-totte-vivolin'; // synced pattern (wp_block), edited under Patterns
+const VINKIT_AUTHOR_PATTERN   = 'kirjoittaja-mauka'; // Muuttovinkit tips are written by Mauka, the company mascot (asked by Tapio 7.12.2026)
 
 /** Posts skip the Themer singular layout; the theme templates render them. */
 add_filter('fl_theme_builder_current_page_layouts', function ($layouts) {
@@ -157,9 +158,15 @@ function article_related(\WP_Post $post, int $count = 3): array {
   return $related;
 }
 
+/** The author box of an article as HTML: the synced pattern of Mauka under a Muuttovinkit tip, of Totte Vivolin under everything else. */
+function article_author_html(\WP_Post $post): string {
+  $pattern = get_page_by_path(is_vinkit_post($post) ? VINKIT_AUTHOR_PATTERN : ARTICLE_AUTHOR_PATTERN, OBJECT, 'wp_block');
+
+  return $pattern ? do_blocks('<!-- wp:block {"ref":' . (int) $pattern->ID . '} /-->') : '';
+}
+
 function article_footer_html(\WP_Post $post): string {
-  $pattern = get_page_by_path(ARTICLE_AUTHOR_PATTERN, OBJECT, 'wp_block');
-  $author  = $pattern ? do_blocks('<!-- wp:block {"ref":' . (int) $pattern->ID . '} /-->') : '';
+  $author  = article_author_html($post);
   $related = article_related($post);
   $section = article_section($post);
 

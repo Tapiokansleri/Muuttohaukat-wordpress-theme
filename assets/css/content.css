@@ -2182,6 +2182,17 @@ body :is(p, ul, ol):is(.has-normal-font-size, .has-medium-font-size, .has-large-
     object-fit: cover;
 }
 
+/* Mauka, the mascot, is a whole figure: no circle crop (the author box of the Muuttovinkit tips) */
+.mh-author--mascot .mh-author__photo img {
+    border-radius: 0;
+    object-fit: contain;
+}
+
+/* Under a white section the author box continues it without a second full padding */
+.mh-guide-sec.mh-guide-author--joined {
+    padding-top: 0;
+}
+
 .mh-author__text {
     display: flex;
     flex-direction: column;

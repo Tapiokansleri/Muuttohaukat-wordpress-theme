@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.91] - 2026-12-07
+
+### Changed
+
+- Muuttovinkit tips show the author box of Mauka, the company mascot (synced pattern "Kirjoittaja: Mauka", slug `kirjoittaja-mauka`), instead of Totte Vivolin (asked by Tapio 7.12.2026). Tips in the guide template get it as a white section before the closing call to action; tips in the article templates get it in the usual author spot (`inc/Articles.php`, `template-guide.php`, `assets/css/content.css`). Everything else keeps the author box of Totte.
+
 ## [1.2.90] - 2026-12-07
 
 ### Fixed
