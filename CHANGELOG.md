@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.89] - 2026-12-07
+
+### Fixed
+
+- Password-protected posts (private article previews) no longer show in category archives, the posts page, author, date and tag archives or feeds (`inc/Muuttovinkit.php`). Before, the archive of Muuttovinkit listed the preview with "Otetta ei näytetä, koska artikkeli on suojattu".
+
 ## [1.2.88] - 2026-12-07
 
 ### Changed

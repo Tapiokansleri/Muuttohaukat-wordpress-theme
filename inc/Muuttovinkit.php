@@ -227,3 +227,16 @@ add_action('template_redirect', function () {
   }
 }, 1);
 
+
+/**
+ * Password-protected posts (private article previews) stay out of category archives, the posts page and feeds.
+ * Their own address still works with the password.
+ */
+add_action('pre_get_posts', function (\WP_Query $query) {
+  if (is_admin() || !$query->is_main_query()) {
+    return;
+  }
+  if ($query->is_category() || $query->is_tag() || $query->is_tax() || $query->is_date() || $query->is_author() || $query->is_home() || $query->is_feed()) {
+    $query->set('has_password', false);
+  }
+});
