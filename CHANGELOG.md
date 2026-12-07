@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.92] - 2026-12-07
+
+### Fixed
+
+- The Muuttovinkit hub lists each group with the heading and its line on the left and the cards on the right in two columns on desktop. The three-column grid left a third of every row empty because a group holds one to three tips (`assets/css/content.css`). The hub hero got its lead, checklist and buttons in the page content (not a theme change).
+
 ## [1.2.91] - 2026-12-07
 
 ### Changed

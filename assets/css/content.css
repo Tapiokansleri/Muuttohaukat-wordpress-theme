@@ -1671,6 +1671,38 @@ body.bb-page .mh-bb-content .fl-builder-content .mh-article-cards .mh-article-ca
     margin-top: var(--space-3);
 }
 
+/* Desktop: heading and line on the left, the cards on the right in two
+   columns. A group holds one to three cards, so a three-column grid left a
+   third of every row empty. The last row of the text column takes the
+   leftover height. */
+@media (min-width: 1025px) {
+    .mh-vinkit-group {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: var(--space-10);
+        row-gap: var(--space-5);
+        align-items: start;
+    }
+
+    .mh-vinkit-group .mh-vinkit-group__title {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .mh-vinkit-group .mh-vinkit-group__text {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .mh-vinkit-group .mh-article-cards {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 0;
+    }
+}
+
 /* One paragraph size in the whole theme (--body-font-size: 18px, 13px on
    phones). Beaver Builder modules can carry their own text sizes per
    breakpoint (e.g. 16px on phones in the module settings); body text in text
