@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.84] - 2026-12-07
+
+### Added
+
+- Shortcodes show their real output in the block editor (`inc/ShortcodePreview.php`, `assets/js/shortcode-preview.js`, asked by Tapio 7.12.2026). The editor view of the Shortcode block (`core/shortcode`) asks a REST route (`muuttohaukat/v1/shortcode-preview`, needs edit rights to the post) to run the shortcode as the front page would (the edited post as the current post, its own language, the stylesheets the shortcode enqueues) and draws the answer. English and Swedish previews get the texts translated by the `kansleri-i18n-ui` mu-plugin (1.4.4). Form shortcodes (Gravity Forms, LibreForm, ACF form) are not run, so opening the editor does not count form views. The saved block is unchanged, so the front output is identical; clicking the block shows the shortcode text for editing.
+- Landing, box, city, company and cleaning pages are drawn like the site in the editor canvas (`inc/EditorCanvas.php`, `assets/css/editor-canvas.css`): the front-end landing styles, `paikkakunnat.css` and `muuttopaivat.css` inside the editor, sections edge to edge in `.mh-landing`.
+
+### Fixed
+
+- A landing section with a locked starter template (why, cases, distances, final CTA, hero, kantoapu, service) swapped any other content for the template when the editor opened the page: a box, city or company page whose "Miksi valita meidät" section holds a shortcode or an HTML block showed the Paimio sample text in the editor, and the next save would have written it over the page. The lock and the template now apply to an empty section and to one that has the stock shape; other content is left as it is (`blocks/landing-shared/background-panel.js`, `innerOptions`).
+- "Miksi valita meidät" and "Kantoapu" can be used more than once on a page (box, city and company pages use "Miksi valita meidät" several times; the editor said the block can be used only once).
+
 ## [1.2.83] - 2026-12-04
 
 ### Fixed

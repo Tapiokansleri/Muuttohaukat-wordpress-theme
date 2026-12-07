@@ -1,8 +1,8 @@
 <?php
 /**
  * The block editor draws an article like the site does: the same stylesheets, in the same order, and the same wrapper
- * classes around the text. Covers posts (all three article templates) and pages that use the guide template; other pages
- * keep the general editor styles (inc/Theme.php).
+ * classes around the text. Covers posts (all three article templates), pages that use the guide template and every post or
+ * page built of landing blocks (city, company, box and cleaning pages); other pages keep the general editor styles (inc/Theme.php).
  *
  *  - styles: block_editor_settings_all replaces the approximate assets/css/editor.css with the front-end files. They load
  *    into the editor's canvas frame only; the guide's wrapper .mh-guide is renamed to the canvas's block list.
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-/** 'guide' (guide template), 'blocks' (blocks template), 'article' (default text article) or '' (not handled). */
+/** 'guide' (guide template), 'blocks' (blocks template), 'article' (default text article), 'landing' (page or custom post type built of landing blocks) or '' (not handled). */
 function editor_canvas_kind($post): string {
   if (!$post instanceof \WP_Post) {
     return '';
@@ -26,7 +26,7 @@ function editor_canvas_kind($post): string {
     return 'guide';
   }
   if ($post->post_type !== 'post') {
-    return '';
+    return post_has_landing_blocks($post) ? 'landing' : '';
   }
 
   return article_uses_blocks($post) ? 'blocks' : 'article';
@@ -42,6 +42,11 @@ add_filter('block_editor_settings_all', function ($settings, $context) {
   $files = ['00-tokens.css', 'client.css', 'tailwind.css', '02-base.css', 'content.css', 'painike.css'];
   if (post_has_landing_blocks($post)) {
     $files[] = 'landing.css';
+  }
+  if ($kind === 'landing') {
+    // The stylesheets the front end loads on every page for the shortcodes (Shortcodes.php).
+    $files[] = 'paikkakunnat.css';
+    $files[] = 'muuttopaivat.css';
   }
   $files[] = '03-button-chevron.css';
   $files[] = 'article.css';
@@ -87,8 +92,10 @@ add_action('enqueue_block_editor_assets', function () {
   }
   guide_enqueue_script('muuttohaukat-editor-canvas', 'editor-canvas.js');
   wp_localize_script('muuttohaukat-editor-canvas', 'mhCanvas', [
-    'body' => $kind === 'guide' ? ['mh-canvas', 'mh-canvas--guide'] : ['mh-canvas', 'mh-canvas--article', 'mh-article', $kind === 'blocks' ? 'mh-article--blocks' : 'mh-article--text'],
-    'root' => $kind === 'article' ? ['mh-gutenberg', 'prose', 'prose-lg', 'mh-article__prose'] : ($kind === 'blocks' ? ['mh-gutenberg'] : []),
+    'body' => $kind === 'guide' ? ['mh-canvas', 'mh-canvas--guide']
+      : ($kind === 'landing' ? ['mh-canvas', 'mh-canvas--landing'] : ['mh-canvas', 'mh-canvas--article', 'mh-article', $kind === 'blocks' ? 'mh-article--blocks' : 'mh-article--text']),
+    // On the site a landing page's <main> carries .mh-landing: the canvas's block list takes its place.
+    'root' => $kind === 'article' ? ['mh-gutenberg', 'prose', 'prose-lg', 'mh-article__prose'] : ($kind === 'blocks' ? ['mh-gutenberg'] : ($kind === 'landing' ? ['mh-landing'] : [])),
   ]);
 });
 

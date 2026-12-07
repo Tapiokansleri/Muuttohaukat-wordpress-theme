@@ -8,6 +8,12 @@
 /* with a hero block the title is in the hero (Post title block), so the editor's own title field is hidden */
 .editor-styles-wrapper:has(.mh-guide-hero__grid) .editor-visual-editor__post-title-wrapper { display: none; }
 
+/* landing pages (city, company, box and cleaning pages): sections run edge to edge like in <main class="mh-landing">; the shortcode previews sit in them */
+.editor-styles-wrapper.mh-canvas--landing { margin: 0; padding: 0; max-width: none; background: #fff; }
+.editor-styles-wrapper.mh-canvas--landing .is-root-container { max-width: none; margin: 0; padding: 0; }
+.editor-styles-wrapper.mh-canvas--landing .is-root-container > .wp-block { max-width: none !important; margin-top: 0 !important; margin-bottom: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+.editor-styles-wrapper.mh-canvas--landing .editor-visual-editor__post-title-wrapper { max-width: var(--content-max-width, 1350px); margin: 2rem auto 1.5rem; padding-inline: 1rem; }
+
 /* text articles: the title and the reading column as on the site */
 .editor-styles-wrapper.mh-canvas--article { margin: 0; padding: 0 1rem 4rem; max-width: none; background: #fff; }
 .editor-styles-wrapper.mh-article--text .editor-visual-editor__post-title-wrapper { max-width: 48rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto clamp(2rem, 4vw, 3rem); }

@@ -6,7 +6,7 @@
   "category": "muuttohaukat",
   "icon": "groups",
   "description": "Kantoapu ja kuvitus — kaksipalstainen osio.",
-  "supports": { "html": false, "multiple": false, "reusable": false, "align": false, "anchor": true },
+  "supports": { "html": false, "reusable": false, "align": false, "anchor": true },
   "attributes": {
     "background": {
       "type": "string",

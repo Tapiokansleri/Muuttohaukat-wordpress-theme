@@ -6,7 +6,7 @@
   "category": "muuttohaukat",
   "icon": "awards",
   "description": "Syitä valita Muuttohaukat — kuvakkein koristeltu lista.",
-  "supports": { "html": false, "multiple": false, "reusable": false, "align": false, "anchor": true },
+  "supports": { "html": false, "reusable": false, "align": false, "anchor": true },
   "attributes": {
     "background": {
       "type": "string",

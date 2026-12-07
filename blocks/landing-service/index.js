@@ -39,7 +39,7 @@
 
 	registerBlockType( 'muuttohaukat/landing-service', {
 		edit: function ( props ) {
-			var innerProps = useInnerBlocksProps( {}, { template: TEMPLATE, templateLock: 'all' } );
+			var innerProps = useInnerBlocksProps( {}, window.mhLandingBackground.innerOptions( props.clientId, TEMPLATE ) );
 			return window.mhLandingBackground.wrapSection( props, 'mh-landing-section', el( 'div', innerProps ) );
 		},
 		save: function () {
