@@ -45,9 +45,19 @@
         padding: var(--space-2, 0.5rem) var(--space-2, 0.5rem);
     }
 
-    /* Three columns fit a phone when the headings may wrap */
+    /* Three columns fit a phone when the headings and the size lines may wrap
+       (the table ran 1px over the edge and cut the last column on a 390px screen) */
     .mh-landing-prices__table thead th {
         white-space: normal;
+        font-size: 14px;
+    }
+
+    .mh-landing-prices__table tbody th {
+        white-space: normal;
+    }
+
+    .mh-landing-prices__table td {
+        white-space: nowrap;
     }
 
     .mh-landing-prices__table th:first-child,

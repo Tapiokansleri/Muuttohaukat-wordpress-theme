@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.86] - 2026-12-07
+
+### Changed
+
+- City pages ("Muuttopalvelu X", post type `muutto`) use Layout v2 like the front page (asked by Tapio 7.12.2026: headings of odd sizes, uneven spacing, massive buttons, fix the phone view): the same type scale, no eyebrows (also none above the hero title), even section padding, sentence-case buttons.
+- Buttons in Layout v2 are about 46px high on phones instead of 58px; the closing call's core/button links are sentence case like the others instead of UPPERCASE.
+- The Google reviews widget inside a section lines up with the text (it was 16px further in), the calendar section uses the same 10px side margin as the other sections on phones, and the calendar's months fill the width.
+- The office contact cards on the city pages: a smaller photo and a 13px e-mail address so the address stays on one line (it broke mid-word); one card per row between 641px and 1279px.
+
+### Fixed
+
+- The price table of the city pages ran 1px past the edge on a 390px phone and cut the last column; the size lines and headings wrap and the prices stay on one line.
+- The link to the area page under the opening hours ("Pirkanmaa") was a white pill with white text on yellow sections; it is the plain underlined link `blocks/landing-local/style.css` intends.
+
 ## [1.2.85] - 2026-12-07
 
 ### Added

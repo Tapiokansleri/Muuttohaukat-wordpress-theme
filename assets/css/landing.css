@@ -1526,3 +1526,96 @@ body.mh-v2 .mh-landing .mh-painike:not(.mhi-bar__btn) {
         margin-top: 0;
     }
 }
+
+/* ==========================================================================
+   Layout v2 on the city pages (Tapio 7.12.2026: "Muuttopalvelu X ländärit näyttää
+   rikkinäiseltä: otsikot erikoisen kokoisia, välit ei ole tasaisia, CTA painikkeet
+   massivisia, korjaa mobiili"). The city pages (post type muutto) got _mh_v2 with the
+   same type scale as the front page; here the buttons, the side margins and the
+   smaller parts that were left over from the old layout.
+   ========================================================================== */
+
+/* the closing call's core/button links: sentence case like every other v2 button, not UPPERCASE */
+body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link,
+body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link.wp-element-button {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+@media (max-width: 768px) {
+    /* buttons of about 46px instead of 58px (a wall of 58px bars was "massive" on a phone) */
+    body.mh-v2 .mh-landing .mh-painike:not(.mhi-bar__btn),
+    body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link,
+    body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link.wp-element-button {
+        --mh-btn-pad-x: 24px;
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+    }
+
+    body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link,
+    body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__link.wp-element-button {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    /* the outlined phone button has a 2px border, so 2px less padding keeps it the same height */
+    body.mh-v2 .mh-landing-section--bg-yellow .mh-landing-final .mh-landing__button--ghost .wp-block-button__link,
+    body.mh-v2 .mh-landing-section--bg-yellow .mh-landing-final .wp-block-button.mh-landing__button--ghost .wp-block-button__link.wp-element-button {
+        padding-top: 12px !important;
+        padding-bottom: 12px !important;
+    }
+}
+
+/* the Google reviews widget sizes itself 2rem narrower than its container, so inside a section it sat 16px in from the text */
+body.mh-v2 .mh-landing__inner .rpi {
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    /* the calendar kept a 16px margin where the other sections have 10px */
+    body.mh-v2 .mh-calendar-section__inner {
+        width: min(100% - 1.25rem, var(--content-max-width, 1350px));
+    }
+
+    body.mh-v2 .mh-muuttopaivat__month {
+        max-width: none;
+    }
+
+}
+
+/* the contact cards of the city pages: a smaller photo, so the e-mail address has room on one line instead of
+   breaking mid-word ("muuttohauka / t.com"); between phones and wide screens one card per row */
+body.mh-v2 .mh-landing-local .mh-henkilosto {
+    --mh-henkilosto-photo: 5.5rem;
+}
+
+body.mh-v2 .mh-landing-local .mh-henkilosto__person {
+    column-gap: 0.75rem;
+}
+
+@media (min-width: 641px) and (max-width: 1279px) {
+    body.mh-v2 .mh-landing-local .mh-henkilosto__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* a 13px e-mail address fits the cards of the city pages on one line at every width (14px broke "muuttohauka / t.com") */
+body.mh-v2 .mh-landing-local .mh-henkilosto__email,
+body.mh-v2 .mh-landing-local .mh-henkilosto__email a {
+    font-size: 0.8125rem;
+}
+
+/* no eyebrow above the hero title either (the front page has none; "Pirkanmaa · vuodesta 1992" repeats the trust list below) */
+body.mh-v2 .mh-landing-eyebrow {
+    display: none;
+}
+
+/* The link to the area page under the opening hours is meant to be a plain underlined link (blocks/landing-local/style.css).
+   On a yellow section the ghost-button rules turned it into a white pill with white, invisible text. */
+.mh-landing-section .mh-landing-local__link a.mh-landing__button--ghost,
+.mh-landing-section .mh-landing-local__link a.mh-landing__button--ghost:hover,
+.mh-landing-section .mh-landing-local__link a.mh-landing__button--ghost:focus {
+    background: none !important;
+    color: inherit !important;
+    text-decoration: underline !important;
+}
