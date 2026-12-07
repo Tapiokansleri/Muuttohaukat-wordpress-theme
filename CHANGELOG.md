@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.88] - 2026-12-07
+
+### Changed
+
+- Muuttovinkit tips live in the subfolder `/muuttovinkit/<slug>/` (asked by Tapio 7.12.2026): the permalink, a rewrite rule and a 301 redirect from the old root address (query string kept) in `inc/Muuttovinkit.php`. Tips published before this (post meta `_mh_vinkit_root` = 1) keep their root address until the meta is deleted.
+
 ## [1.2.87] - 2026-12-07
 
 ### Fixed

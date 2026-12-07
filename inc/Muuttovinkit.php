@@ -169,3 +169,61 @@ add_filter('mh_breadcrumb_posts_index', function ($index, $post) {
 
   return $index;
 }, 10, 2);
+
+/**
+ * The tips live in a subfolder: /muuttovinkit/<slug>/ (asked by Tapio 7.12.2026), next to the hub page /muuttovinkit/.
+ *
+ * A Finnish post in the Muuttovinkit category tree gets that address (post_link) and a rewrite rule answers it. The old
+ * address /<slug>/ and a wrong subfolder address both redirect (301) to the right one, query string kept. Tips that were
+ * published before the subfolder existed keep their root address while the post meta `_mh_vinkit_root` is "1"; delete the
+ * meta to move such a tip (its old address then redirects).
+ */
+function vinkit_in_subfolder(\WP_Post $post): bool {
+  if (!is_vinkit_post($post) || get_post_meta($post->ID, '_mh_vinkit_root', true) === '1') {
+    return false;
+  }
+  if (function_exists('pll_get_post_language') && function_exists('pll_default_language')) {
+    $lang = (string) pll_get_post_language($post->ID);
+    if ($lang !== '' && $lang !== pll_default_language()) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+add_action('init', function () {
+  add_rewrite_rule('^' . VINKIT_SLUG . '/([^/]+)/?$', 'index.php?name=$matches[1]', 'top');
+});
+
+add_filter('post_link', function ($url, $post) {
+  if (!$post instanceof \WP_Post || $post->post_name === '' || !vinkit_in_subfolder($post)) {
+    return $url;
+  }
+  $home = untrailingslashit(home_url());
+  $path = '/' . $post->post_name . '/';
+
+  return $url === $home . $path ? $home . '/' . VINKIT_SLUG . $path : $url;
+}, 99, 2);
+
+add_action('template_redirect', function () {
+  if (!is_singular('post') || is_preview() || isset($_GET['p'])) {
+    return;
+  }
+  $post = get_queried_object();
+  if (!$post instanceof \WP_Post) {
+    return;
+  }
+  $path = trim((string) wp_parse_url((string) wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH), '/');
+  $in   = strpos($path, VINKIT_SLUG . '/') === 0;
+  if (vinkit_in_subfolder($post) === $in) {
+    return;
+  }
+  $target = get_permalink($post);
+  $query  = (string) ($_SERVER['QUERY_STRING'] ?? '');
+  if ($target) {
+    wp_safe_redirect($target . ($query !== '' ? '?' . $query : ''), 301);
+    exit;
+  }
+}, 1);
+
