@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.94] - 2026-12-07
+
+### Changed
+
+- The Muuttovinkit hub hero on phones is compact: the heading and the lead on the left, the mascot beside them, two small buttons side by side under both, no checklist (hero 621 px to 213 px). `blocks/landing-hero/style.css` sets the hero layout with `!important`, so the override needs it too. Desktop and tablet unchanged (`assets/css/content.css`).
+
 ## [1.2.93] - 2026-12-07
 
 ### Changed

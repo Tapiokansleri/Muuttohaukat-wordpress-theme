@@ -1790,11 +1790,69 @@ body.bb-page .mh-bb-content .fl-builder-content .mh-article-cards .mh-article-ca
         pointer-events: auto;
     }
 
-    /* The mascot beside the lead is smaller on the hub, so the rows start
-       higher up the screen */
+    /* Compact hero on the hub: the heading and the lead on the left, the
+       mascot beside them, two small buttons under both, no checklist. The
+       first row of tiles starts high on the screen. */
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero {
+        padding-block: var(--space-6) 0;
+    }
+
+    /* blocks/landing-hero/style.css sets the inner layout with !important */
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__inner {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 7rem !important;
+        gap: var(--space-4) var(--space-3) !important;
+        align-items: center;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__content {
+        display: contents;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__title {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: end;
+        margin: 0;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__lead {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
+        margin: 0;
+    }
+
     .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__media {
-        max-width: 11rem;
-        margin-left: auto;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-hero-checklist {
+        display: none;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero .mh-painike-wrap {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        flex-direction: row;
+        gap: var(--space-2);
+        margin: 0;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero .mh-painike {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+        padding: var(--space-4) var(--space-2);
+        text-align: center;
+    }
+
+    .mh-landing:has(.mh-vinkit-groups) #osio-1 {
+        padding-top: var(--space-8);
     }
 }
 
