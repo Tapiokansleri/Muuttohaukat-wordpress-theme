@@ -349,6 +349,12 @@ add_filter( 'rest_request_after_callbacks', function ( $response, $handler, $req
 		return $response;
 	}
 
+	// 7.12.2026: name the missing required fields in the log (field names of the form, never values), so a visitor's refused submit can be traced
+	$data = $response->get_data();
+	if ( is_array( $data ) && ! empty( $data['data']['requiredFields'] ) && is_array( $data['data']['requiredFields'] ) ) {
+		$reason .= ' [' . implode( ',', array_map( 'sanitize_text_field', array_map( 'strval', array_slice( $data['data']['requiredFields'], 0, 30 ) ) ) ) . ']';
+	}
+
 	d365_log( sprintf(
 		'[Themeform]: Submission failed for form %s (HTTP %d): %s',
 		$form_id,

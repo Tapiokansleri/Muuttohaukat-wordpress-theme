@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.90] - 2026-12-07
+
+### Fixed
+
+- Quote forms (all languages): after a sent form the thank-you message is scrolled into view. The form collapses on send and on phones the page used to end up in the footer, with the message far above the screen (`assets/js/client.js`).
+- A refused form shows a message in the page language next to the button, with the missing fields by their own labels, instead of LibreForm's English message above the form (`assets/js/client.js`, `assets/css/content.css`).
+- The send button says "Lähetetään…" (Sending…, Skickar…) while the server answers (4–7 s).
+- The PHP error log names the missing required fields of a refused submit, field names only (`inc/forms.php`).
+
 ## [1.2.89] - 2026-12-07
 
 ### Fixed

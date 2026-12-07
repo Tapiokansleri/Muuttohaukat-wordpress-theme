@@ -984,6 +984,28 @@ body.bb-page .mh-bb-content h3 {
     bottom: auto !important;
 }
 
+/* Quote form: refusal message next to the button (client.js "Quote form feedback") */
+.wplf-errorMessage.mh-form-error {
+    margin: 0 0 var(--space-4, 1rem);
+    padding: 0.875rem 1rem;
+    border-left: 4px solid #c0392b;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #000;
+    font-weight: 600;
+}
+
+.wplf-errorMessage.mh-form-error p {
+    margin: 0 0 0.25rem;
+}
+
+.wplf-errorMessage.mh-form-error ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-weight: 400;
+}
+
 /* A FAQ inside an article: core/details items directly in a group with the mh-faq class (no text section around them),
    styled like the FAQ sections of the landing pages */
 .wp-block-group.mh-faq > .wp-block-details {

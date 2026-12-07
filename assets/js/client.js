@@ -396,4 +396,131 @@
   }
   window.addEventListener('resize', fixVh);
   fixVh();
+
+  // -------------------------------------------------------------------
+  // Quote form feedback (7.12.2026)
+  // - while the form is being sent the button says so (the server needs 4–7 s to answer)
+  // - a sent form: the thank-you message is scrolled into view. The form collapses, and on phones the page used to
+  //   end up in the footer with the message far above the screen
+  // - a refused form: the message is written in the page language next to the button, the missing fields by
+  //   their own labels. LibreForm put an English message above the form, out of sight
+  // -------------------------------------------------------------------
+  (function () {
+    var forms = document.querySelectorAll('form.wplf-form');
+    if (!forms.length || !window.MutationObserver) {
+      return;
+    }
+    var TEXTS = {
+      fi: {
+        sending: 'Lähetetään…',
+        missing: 'Lähetys ei onnistunut. Täytä vielä nämä pakolliset tiedot:',
+        failed: 'Lähetys ei onnistunut. Yritä hetken kuluttua uudelleen tai soita numeroon 010 400 4500.'
+      },
+      en: {
+        sending: 'Sending…',
+        missing: 'The form was not sent. Please fill in these required fields:',
+        failed: 'The form was not sent. Please try again in a moment or call 010 400 4500.'
+      },
+      sv: {
+        sending: 'Skickar…',
+        missing: 'Formuläret skickades inte. Fyll i dessa obligatoriska uppgifter:',
+        failed: 'Formuläret skickades inte. Försök igen om en stund eller ring 010 400 4500.'
+      }
+    };
+    var t = TEXTS[(document.documentElement.lang || 'fi').slice(0, 2)] || TEXTS.fi;
+
+    // The label of a field as the visitor sees it, without the star and without the options of a select
+    function labelOf(form, name) {
+      var el = form.querySelector('[name="' + String(name).replace(/["\\]/g, '') + '"]');
+      var label = el && el.closest ? el.closest('label') : null;
+      if (!label) {
+        return name;
+      }
+      var copy = label.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('select, input, textarea, a'), function (node) {
+        node.parentNode.removeChild(node);
+      });
+      var text = copy.textContent.replace(/\s+/g, ' ').replace(/[\s*.]+$/, '').trim();
+      return text && text.length <= 90 ? text : name;
+    }
+
+    function scrollToMessage(node) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          var top = node.getBoundingClientRect().top + window.pageYOffset - 130;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        });
+      });
+    }
+
+    function showError(form, original) {
+      var names = Array.prototype.map.call(original.querySelectorAll('li'), function (li) {
+        return li.textContent.trim();
+      }).filter(Boolean);
+      var box = document.createElement('div');
+      var lead = document.createElement('p');
+      box.className = 'wplf-errorMessage mh-form-error';
+      box.setAttribute('role', 'alert');
+      box.setAttribute('data-mh-feedback', '1');
+      lead.textContent = names.length ? t.missing : t.failed;
+      box.appendChild(lead);
+      if (names.length) {
+        var list = document.createElement('ul');
+        names.forEach(function (name) {
+          var li = document.createElement('li');
+          li.textContent = labelOf(form, name);
+          list.appendChild(li);
+        });
+        box.appendChild(list);
+      }
+      if (original.parentNode) {
+        original.parentNode.removeChild(original);
+      }
+      var submit = form.querySelector('[type="submit"]');
+      if (submit && submit.parentNode) {
+        submit.parentNode.insertBefore(box, submit);
+      } else {
+        form.appendChild(box);
+      }
+      scrollToMessage(box);
+    }
+
+    Array.prototype.forEach.call(forms, function (form) {
+      var submit = form.querySelector('[type="submit"]');
+      var prop = submit && submit.tagName === 'INPUT' ? 'value' : 'textContent';
+      var normal = submit ? submit[prop] : '';
+
+      // "Lähetetään…" on the button while LibreForm marks the form as submitting
+      if (submit) {
+        new MutationObserver(function () {
+          if (form.classList.contains('submitting')) {
+            if (submit[prop] !== t.sending) {
+              normal = submit[prop];
+              submit[prop] = t.sending;
+            }
+          } else if (submit[prop] === t.sending) {
+            submit[prop] = normal;
+          }
+        }).observe(form, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      // LibreForm inserts its messages next to the form; pick them up when they appear
+      if (form.parentNode) {
+        new MutationObserver(function (records) {
+          records.forEach(function (record) {
+            Array.prototype.forEach.call(record.addedNodes, function (node) {
+              if (!node.classList || node.getAttribute('data-mh-feedback')) {
+                return;
+              }
+              if (node.classList.contains('wplf-successMessage')) {
+                scrollToMessage(node);
+              } else if (node.classList.contains('wplf-errorMessage')) {
+                showError(form, node);
+              }
+            });
+          });
+        }).observe(form.parentNode, { childList: true });
+      }
+    });
+  })();
 })();
