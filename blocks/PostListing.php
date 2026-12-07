@@ -71,6 +71,8 @@ class PostListing extends \Muuttohaukat\Block {
         'post_type' => $data["automatic"]["postTypes"],
         "posts_per_page" => $data["automatic"]["amount"],
         "category__in" => $data["automatic"]["category"] ?? false,
+        // The Muuttovinkit tips are not news: with no category chosen the listing leaves them out (inc/Muuttovinkit.php)
+        "category__not_in" => empty($data["automatic"]["category"]) ? \Muuttohaukat\vinkit_term_ids() : [],
         "tag__in" => $data["automatic"]["tag"] ?? false,
         "ignore_sticky_posts" => true,
         'post__not_in' => [get_the_ID()],

@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.85] - 2026-12-07
+
+### Added
+
+- The Muuttovinkit section (`inc/Muuttovinkit.php`, asked by Tapio 7.12.2026): the tips are posts in the category "Muuttovinkit", its child categories are the groups on the hub page /muuttovinkit/. The shortcode `[muuttovinkit]` draws every group (heading, one line about it, article cards); `[artikkelit kategoria="muuttovinkit"]` lists the latest of one category (slugs, children included).
+- A tip has its own section markers: the header kicker says "Muuttovinkit" and links to the hub, "Lue myös" lists the other tips (those of its own group first) with the link "Kaikki muuttovinkit", and the breadcrumb is Etusivu > Muuttovinkit > title.
+
+### Changed
+
+- The news feeds leave the tips out: /ajankohtaista/ (the PostListing block, when no category is chosen), `[artikkelit]` without `kategoria`, and "Lue myös" under a news article.
+- Password-protected posts (private previews before publication) are never listed in `[artikkelit]`, the hub or "Lue myös".
+
 ## [1.2.84] - 2026-12-07
 
 ### Added

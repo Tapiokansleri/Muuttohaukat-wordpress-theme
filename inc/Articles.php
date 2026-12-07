@@ -105,7 +105,7 @@ function article_header_html(\WP_Post $post): string {
   $hawk = get_post(ARTICLE_HERO_IMAGE)
     ? \Muuttohaukat\Media\image(ARTICLE_HERO_IMAGE, ['size' => 'medium', 'responsive' => false, 'altFallback' => 'Muuttohaukkojen maskotti, keltalakkinen haukka peukku pystyssä', 'className' => ['mh-article-hero__img']])
     : '';
-  $news = get_page_by_path('ajankohtaista');
+  $section = article_section($post);
 
   ob_start();
   ?>
@@ -113,7 +113,7 @@ function article_header_html(\WP_Post $post): string {
     <div class="mh-article-wrap mh-article-hero__inner<?php echo $hawk ? ' has-media' : ''; ?>">
       <div class="mh-article-hero__text">
         <p class="mh-article-kicker">
-          <?php if ($news) : ?><a href="<?php echo esc_url(get_permalink($news)); ?>">Ajankohtaista</a><?php else : ?>Ajankohtaista<?php endif; ?>
+          <?php if ($section['url'] !== '') : ?><a href="<?php echo esc_url($section['url']); ?>"><?php echo esc_html($section['label']); ?></a><?php else : echo esc_html($section['label']); endif; ?>
           <span aria-hidden="true"> · </span><time datetime="<?php echo esc_attr(get_the_date('Y-m-d', $post)); ?>"><?php echo esc_html(get_the_date('j.n.Y', $post)); ?></time>
           <span aria-hidden="true"> · </span><?php echo esc_html(sprintf('%d min lukuaika', article_reading_minutes($post))); ?>
         </p>
@@ -132,22 +132,36 @@ function article_header_html(\WP_Post $post): string {
   return (string) ob_get_clean();
 }
 
+/**
+ * "Lue myös": the latest news under a news article; under a Muuttovinkit tip the other tips, those of its own group first.
+ * Password-protected posts (private previews) are left out.
+ */
 function article_related(\WP_Post $post, int $count = 3): array {
-  return get_posts([
-    'post_type'      => 'post',
-    'post_status'    => 'publish',
-    'posts_per_page' => $count,
-    'post__not_in'   => [$post->ID],
-    'orderby'        => 'date',
-    'order'          => 'DESC',
-  ]);
+  if (!is_vinkit_post($post)) {
+    return feed_posts($count, [], [$post->ID]);
+  }
+
+  $tips    = vinkit_term_ids();
+  $own     = array_values(array_diff(array_map('intval', wp_get_post_categories($post->ID)), [$tips[0]]));
+  $related = $own ? get_posts([
+    'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => $count,
+    'post__not_in' => [$post->ID], 'category__in' => $own, 'orderby' => 'date', 'order' => 'DESC',
+  ]) : [];
+  if (count($related) < $count) {
+    $related = array_merge($related, get_posts([
+      'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => $count - count($related),
+      'post__not_in' => array_merge([$post->ID], wp_list_pluck($related, 'ID')), 'category__in' => $tips, 'orderby' => 'date', 'order' => 'DESC',
+    ]));
+  }
+
+  return $related;
 }
 
 function article_footer_html(\WP_Post $post): string {
   $pattern = get_page_by_path(ARTICLE_AUTHOR_PATTERN, OBJECT, 'wp_block');
   $author  = $pattern ? do_blocks('<!-- wp:block {"ref":' . (int) $pattern->ID . '} /-->') : '';
   $related = article_related($post);
-  $news    = get_page_by_path('ajankohtaista');
+  $section = article_section($post);
 
   ob_start();
   ?>
@@ -175,7 +189,7 @@ function article_footer_html(\WP_Post $post): string {
     <section class="mh-article-related" aria-labelledby="mh-article-related-title">
       <div class="mh-article-wrap">
         <div class="mh-article-related__head">
-          <p class="mh-article-kicker">Ajankohtaista</p>
+          <p class="mh-article-kicker"><?php echo esc_html($section['label']); ?></p>
           <h2 id="mh-article-related-title">Lue myös</h2>
         </div>
         <div class="mh-article-cards">
@@ -183,8 +197,8 @@ function article_footer_html(\WP_Post $post): string {
             <?php echo article_card_html($item, 'h3'); ?>
           <?php endforeach; ?>
         </div>
-        <?php if ($news) : ?>
-          <p class="mh-article-related__all"><a href="<?php echo esc_url(get_permalink($news)); ?>">Kaikki artikkelit</a></p>
+        <?php if ($section['url'] !== '') : ?>
+          <p class="mh-article-related__all"><a href="<?php echo esc_url($section['url']); ?>"><?php echo esc_html($section['all']); ?></a></p>
         <?php endif; ?>
       </div>
     </section>

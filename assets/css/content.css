@@ -1618,6 +1618,37 @@ body.bb-page .mh-bb-content .fl-builder-content .mh-article-cards .mh-article-ca
     }
 }
 
+/* The Muuttovinkit hub ([muuttovinkit], inc/Muuttovinkit.php): one block per
+   group, a heading, a short line about the group and its article cards */
+.mh-vinkit-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.mh-vinkit-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.mh-vinkit-group .mh-vinkit-group__title,
+.mh-landing .mh-vinkit-group .mh-vinkit-group__title {
+    margin: 0;
+    font-size: var(--heading-2-size);
+}
+
+.mh-vinkit-group .mh-vinkit-group__text,
+.mh-landing .mh-vinkit-group .mh-vinkit-group__text {
+    margin: 0;
+    max-width: 44rem;
+    color: var(--color-muted);
+}
+
+.mh-vinkit-group .mh-article-cards {
+    margin-top: var(--space-3);
+}
+
 /* One paragraph size in the whole theme (--body-font-size: 18px, 13px on
    phones). Beaver Builder modules can carry their own text sizes per
    breakpoint (e.g. 16px on phones in the module settings); body text in text

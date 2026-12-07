@@ -132,11 +132,15 @@ add_shortcode('nostot', function ($atts) {
 
 /**
  * [artikkelit maara="6"]: the latest articles as article cards (the old
- * Beaver Builder post grids).
+ * Beaver Builder post grids). Without kategoria these are the news; the
+ * Muuttovinkit tips stay out (inc/Muuttovinkit.php). kategoria="muuttovinkit"
+ * lists the latest of a category instead (slugs, comma separated, children
+ * included). Password-protected posts are not listed.
  */
 add_shortcode('artikkelit', function ($atts) {
-  $atts = shortcode_atts(['maara' => '3'], $atts, 'artikkelit');
-  $posts = get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => max(1, min(12, (int) $atts['maara'])), 'post__not_in' => [get_queried_object_id()]]);
+  $atts = shortcode_atts(['maara' => '3', 'kategoria' => ''], $atts, 'artikkelit');
+  $slugs = array_values(array_filter(array_map('sanitize_title', explode(',', (string) $atts['kategoria']))));
+  $posts = feed_posts(min(12, (int) $atts['maara']), $slugs, [get_queried_object_id()]);
   if (!$posts) {
     return '';
   }

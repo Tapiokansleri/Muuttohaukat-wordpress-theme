@@ -130,7 +130,13 @@ function getItems() {
         addItem($items, get_the_title($ancestor_id), get_permalink($ancestor_id));
       }
     } elseif ($post->post_type === 'post') {
-      addPostsIndex($items);
+      // A Muuttovinkit tip sits under its own hub page, not under the news index (inc/Muuttovinkit.php).
+      $index = apply_filters('mh_breadcrumb_posts_index', null, $post);
+      if (is_array($index)) {
+        addItem($items, $index['label'], $index['url']);
+      } else {
+        addPostsIndex($items);
+      }
     } else {
       addPostTypeArchive($items, $post->post_type);
 
