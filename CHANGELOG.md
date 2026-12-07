@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.93] - 2026-12-07
+
+### Changed
+
+- The Muuttovinkit hub on phones is built like a streaming app: each group is a row title with one horizontally swiping row of portrait tiles (photo with the title over a dark gradient, the next tile peeks in, the whole tile is the link). The group line and the date are left out on phones, and the mascot in the hero is smaller (asked by Tapio 7.12.2026). Desktop and tablet are unchanged (`assets/css/content.css`).
+
 ## [1.2.92] - 2026-12-07
 
 ### Fixed

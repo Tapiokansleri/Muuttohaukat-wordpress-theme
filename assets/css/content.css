@@ -1703,6 +1703,101 @@ body.bb-page .mh-bb-content .fl-builder-content .mh-article-cards .mh-article-ca
     }
 }
 
+/* Phones: streaming-style rows. Each group is a row title with one
+   horizontally swiping row of portrait tiles (photo, title over a dark
+   gradient). The next tile peeks in so the row reads as swipeable; the whole
+   tile is the link. The group line and the date are left out on phones. */
+@media (max-width: 640px) {
+    .mh-vinkit-groups {
+        gap: var(--space-8);
+    }
+
+    .mh-vinkit-group {
+        gap: var(--space-3);
+    }
+
+    .mh-vinkit-group .mh-vinkit-group__title,
+    .mh-landing .mh-vinkit-group .mh-vinkit-group__title {
+        font-size: 1.25rem;
+        line-height: 1.25;
+    }
+
+    .mh-vinkit-group .mh-vinkit-group__text,
+    .mh-landing .mh-vinkit-group .mh-vinkit-group__text {
+        display: none;
+    }
+
+    .mh-vinkit-group .mh-article-cards {
+        display: flex;
+        gap: var(--space-3);
+        margin: 0 calc(50% - 50vw);
+        padding: 0 calc(50vw - 50%);
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: calc(50vw - 50%);
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .mh-vinkit-group .mh-article-cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mh-vinkit-group .mh-article-card {
+        position: relative;
+        flex: 0 0 44vw;
+        max-width: 11.5rem;
+        scroll-snap-align: start;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .mh-vinkit-group .mh-article-card__media {
+        aspect-ratio: 3 / 4;
+        margin: 0;
+    }
+
+    .mh-vinkit-group .mh-article-card__date,
+    .mh-vinkit-group .mh-article-cards .mh-article-card__text {
+        display: none;
+    }
+
+    .mh-vinkit-group .mh-article-cards .mh-article-card__title {
+        position: absolute;
+        inset: auto 0 0;
+        padding: var(--space-8) var(--space-3) var(--space-3);
+        font-size: 0.9375rem;
+        line-height: 1.25;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .mh-vinkit-group .mh-article-cards .mh-article-card__title a {
+        color: #fff;
+    }
+
+    /* The title sits over the photo; clicks on its empty part reach the
+       photo's link underneath, so the whole tile opens the article */
+    .mh-vinkit-group .mh-article-cards .mh-article-card__title {
+        pointer-events: none;
+    }
+
+    .mh-vinkit-group .mh-article-cards .mh-article-card__title a {
+        pointer-events: auto;
+    }
+
+    /* The mascot beside the lead is smaller on the hub, so the rows start
+       higher up the screen */
+    .mh-landing:has(.mh-vinkit-groups) .mh-landing-hero__media {
+        max-width: 11rem;
+        margin-left: auto;
+    }
+}
+
 /* One paragraph size in the whole theme (--body-font-size: 18px, 13px on
    phones). Beaver Builder modules can carry their own text sizes per
    breakpoint (e.g. 16px on phones in the module settings); body text in text
