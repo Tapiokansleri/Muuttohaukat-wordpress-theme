@@ -1566,7 +1566,14 @@ body.mh-v2 .mh-landing .wp-block-button.mh-landing__button .wp-block-button__lin
     }
 }
 
-/* the Google reviews widget sizes itself 2rem narrower than its container, so inside a section it sat 16px in from the text */
+/* the Google reviews widget sizes itself 2rem narrower than its container, so inside a section it sat 16px in from the text
+   (loose in a section it kept the 16px margin where the other sections have 10px on a phone) */
+@media (max-width: 640px) {
+    body.mh-v2 .mh-landing .rpi {
+        width: min(100% - 1.25rem, var(--content-max-width, 1350px));
+    }
+}
+
 body.mh-v2 .mh-landing__inner .rpi {
     width: 100%;
 }
@@ -1593,16 +1600,27 @@ body.mh-v2 .mh-landing-local .mh-henkilosto__person {
     column-gap: 0.75rem;
 }
 
+@media (max-width: 640px) {
+    body.mh-v2 .mh-landing-local .mh-henkilosto {
+        --mh-henkilosto-photo: 5rem;
+    }
+}
+
 @media (min-width: 641px) and (max-width: 1279px) {
     body.mh-v2 .mh-landing-local .mh-henkilosto__grid {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
-/* a 13px e-mail address fits the cards of the city pages on one line at every width (14px broke "muuttohauka / t.com") */
+/* the e-mail address is 11-13px, as large as the card allows: the longest address (32 letters) is about 19.4 times
+   its font size wide, so it stays on one line instead of breaking mid-word ("muuttohauka / t.com") */
+body.mh-v2 .mh-landing-local .mh-henkilosto__person {
+    container-type: inline-size;
+}
+
 body.mh-v2 .mh-landing-local .mh-henkilosto__email,
 body.mh-v2 .mh-landing-local .mh-henkilosto__email a {
-    font-size: 0.8125rem;
+    font-size: clamp(0.6875rem, calc((100cqw - var(--mh-henkilosto-photo) - 2.75rem) / 20), 0.8125rem);
 }
 
 /* no eyebrow above the hero title either (the front page has none; "Pirkanmaa · vuodesta 1992" repeats the trust list below) */

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.87] - 2026-12-07
+
+### Fixed
+
+- The office contact cards of the city pages: the e-mail address takes the largest size (11-13px) that fits the card, so the longest ones ("tuomas.hirvonen@muuttohaukat.com") stay on one line at every screen width from 360px up; the photo is 80px on phones.
+- The Google reviews widget sitting loose in a section (far-town pages) has the same 10px side margin as the other sections on phones.
+
 ## [1.2.86] - 2026-12-07
 
 ### Changed
