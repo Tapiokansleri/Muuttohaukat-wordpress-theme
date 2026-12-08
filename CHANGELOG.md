@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.95] - 2026-12-08
+
+### Changed
+
+- Test until 22.12.2026: on phones (768 px and narrower) the floating button bar is hidden on the quote form pages (the children of /tarjouspyynto/ and of its English and Swedish versions). The bar lay over the form fields and its "Tilaa muutto" button leads away from the form. Other pages and wider screens are unchanged. Phone visitors who opened the home-move form sent it in 14-17 % of cases in autumn 2026 against 23-33 % until June; compare after the test (`inc/FloatingCta.php`).
+
 ## [1.2.94] - 2026-12-07
 
 ### Changed

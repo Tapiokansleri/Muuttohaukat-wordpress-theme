@@ -10,6 +10,31 @@
  */
 namespace Muuttohaukat\FloatingCta;
 
+/**
+ * True on the quote form pages: the children of the quote hub (/tarjouspyynto/) and of its translations.
+ *
+ * Test 8.12.2026 - 22.12.2026: on phones the banner is hidden on these pages. It lay over the form fields
+ * and its second button leads away from the form (tilaamuutto.fi). Phone visitors who opened the form sent it
+ * in 14-17 % of cases in autumn 2026 against 23-33 % until June 2026. Compare the share after the test;
+ * to end the test, remove the rule that uses this function.
+ */
+function is_quote_form_page(): bool {
+  if (!is_page()) {
+    return false;
+  }
+
+  $parent = (int) wp_get_post_parent_id(get_queried_object_id());
+  $hub    = get_page_by_path('tarjouspyynto');
+  if (!$parent || !$hub) {
+    return false;
+  }
+
+  $hubs = function_exists('pll_get_post_translations') ? array_map('intval', array_values((array) pll_get_post_translations($hub->ID))) : [];
+  $hubs[] = (int) $hub->ID;
+
+  return in_array($parent, $hubs, true);
+}
+
 add_action('wp_enqueue_scripts', function () {
   $css = '
     .kansleri-floating-cta-banner {
@@ -83,6 +108,15 @@ add_action('wp_enqueue_scripts', function () {
     $css .= '
       @media (min-width: 769px) {
         .kansleri-floating-cta-banner { display: none; }
+      }
+    ';
+  }
+
+  // Test 8.12.2026 - 22.12.2026: no banner over the quote forms on phones (see is_quote_form_page()).
+  if (is_quote_form_page()) {
+    $css .= '
+      @media (max-width: 768px) {
+        .kansleri-floating-cta-banner { display: none !important; }
       }
     ';
   }
